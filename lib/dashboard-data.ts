@@ -52,7 +52,7 @@ export interface PassportInfo {
 }
 
 export const journeyStats: JourneyStats = {
-  title: "Tobe continue...",
+  title: "Hai Đứa Mình",
   sinceYear: 2019,
   destinationsCount: 23,
   experiencesCount: 83,

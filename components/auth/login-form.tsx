@@ -1,13 +1,19 @@
 "use client";
 
 import { useState } from "react";
-import { useRouter } from "next/navigation";
-import Link from "next/link";
 import { AlertCircle, ArrowRight, Compass, Eye, EyeOff, Loader2, Lock, User, X } from "lucide-react";
+import { toast } from "sonner";
 import { useAuth } from "@/lib/auth-context";
 
-export function LoginForm({ isModal }: { isModal: boolean }) {
-  const router = useRouter();
+export function LoginForm({
+  onSuccess,
+  onClose,
+  onSwitchToRegister,
+}: {
+  onSuccess: () => void;
+  onClose: () => void;
+  onSwitchToRegister: () => void;
+}) {
   const { login } = useAuth();
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
@@ -15,17 +21,13 @@ export function LoginForm({ isModal }: { isModal: boolean }) {
   const [error, setError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  function close() {
-    if (isModal) router.back();
-    else router.push("/");
-  }
-
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setIsSubmitting(true);
     try {
       await login(username, password);
-      router.push("/");
+      toast.success("Đăng nhập thành công!");
+      onSuccess();
     } catch (err) {
       setError(err instanceof Error ? err.message : "Đăng nhập thất bại");
     } finally {
@@ -41,15 +43,13 @@ export function LoginForm({ isModal }: { isModal: boolean }) {
           "radial-gradient(circle at 50% 0%, rgba(255, 90, 60, 0.14) 0%, rgba(24, 24, 27, 0) 70%)",
       }}
     >
-      {isModal && (
-        <button
-          aria-label="Đóng"
-          onClick={close}
-          className="absolute right-6 top-6 flex size-8 items-center justify-center rounded-full bg-muted text-muted-foreground transition-colors hover:bg-muted/70 hover:text-foreground"
-        >
-          <X className="size-4" />
-        </button>
-      )}
+      <button
+        aria-label="Đóng"
+        onClick={onClose}
+        className="absolute right-6 top-6 flex size-8 items-center justify-center rounded-full bg-muted text-muted-foreground transition-colors hover:bg-muted/70 hover:text-foreground"
+      >
+        <X className="size-4" />
+      </button>
 
       <div className="flex size-11 items-center justify-center rounded-full bg-primary/10 text-primary shadow-[0_0_24px_-4px_rgba(255,90,60,0.35)]">
         <Compass className="size-5" />
@@ -136,9 +136,13 @@ export function LoginForm({ isModal }: { isModal: boolean }) {
 
       <div className="mt-6 text-center text-sm text-muted-foreground">
         Chưa có nhật ký?
-        <Link href="/register" className="ml-1 font-medium text-primary hover:underline">
+        <button
+          type="button"
+          onClick={onSwitchToRegister}
+          className="ml-1 font-medium text-primary hover:underline"
+        >
           Tạo tài khoản
-        </Link>
+        </button>
       </div>
     </div>
   );

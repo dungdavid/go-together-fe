@@ -1,12 +1,16 @@
-import Link from "next/link";
+"use client";
+
 import { VietnamSilhouette } from "@/components/boarding-pass/vietnam-silhouette";
 import { LandscapePassCard } from "@/components/boarding-pass/landscape-pass-card";
 import { buildBoardingPassData } from "@/lib/boarding-pass-data";
 import { journeyStats, foodStats, regionProgress } from "@/lib/dashboard-data";
+import { useAuthModal } from "@/lib/auth-modal-context";
 
-const samplePass = buildBoardingPassData({ passengerLabel: "Tobe continue..." });
+const samplePass = buildBoardingPassData({});
 
 export function LandingPage() {
+  const { openLogin, openRegister } = useAuthModal();
+
   return (
     <div>
       {/* HERO */}
@@ -20,15 +24,20 @@ export function LandingPage() {
             Vẽ dần tấm bản đồ của riêng hai bạn, tỉnh thành này qua tỉnh thành khác.
           </p>
           <div className="flex flex-wrap items-center gap-4 pt-1">
-            <Link
-              href="/register"
-              className="rounded-full bg-gradient-to-r from-primary to-entity-shared px-6 py-3 text-sm font-semibold text-white shadow-[0_0_24px_-4px_rgba(255,90,60,0.45)] transition-all hover:brightness-110 active:scale-[0.98]"
+            <button
+              type="button"
+              onClick={openRegister}
+              className="rounded-full bg-primary-deep px-6 py-3 text-sm font-semibold text-white transition-all hover:brightness-110 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring/50"
             >
               Bắt đầu ghi lại hành trình
-            </Link>
-            <Link href="/login" className="text-sm font-medium text-muted-foreground hover:text-foreground">
+            </button>
+            <button
+              type="button"
+              onClick={openLogin}
+              className="text-sm font-medium text-muted-foreground hover:text-foreground"
+            >
               Đã có tài khoản? Đăng nhập
-            </Link>
+            </button>
           </div>
         </div>
 
@@ -125,12 +134,13 @@ export function LandingPage() {
         <h2 className="mx-auto max-w-lg font-heading text-3xl leading-snug font-medium tracking-tight sm:text-4xl">
           Hành trình của hai bạn xứng đáng được ghi lại.
         </h2>
-        <Link
-          href="/register"
-          className="mt-8 inline-block rounded-full bg-primary px-7 py-3.5 text-sm font-semibold text-white shadow-[0_0_24px_-4px_rgba(255,90,60,0.45)] transition-all hover:brightness-110 active:scale-[0.98]"
+        <button
+          type="button"
+          onClick={openRegister}
+          className="mt-8 inline-block rounded-full bg-primary-deep px-7 py-3.5 text-sm font-semibold text-white transition-all hover:brightness-110 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-background/50"
         >
           Tạo nhật ký miễn phí
-        </Link>
+        </button>
       </section>
     </div>
   );

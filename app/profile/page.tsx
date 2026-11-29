@@ -10,19 +10,22 @@ import { Switch } from "@/components/ui/switch";
 import { Separator } from "@/components/ui/separator";
 import { PageHeader } from "@/components/layout/page-header";
 import { useAuth } from "@/lib/auth-context";
+import { useAuthModal } from "@/lib/auth-modal-context";
 
 export default function ProfilePage() {
   const { resolvedTheme, setTheme } = useTheme();
   const { user, isAuthenticated, isLoading, logout } = useAuth();
+  const { openLogin } = useAuthModal();
   const router = useRouter();
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
 
   useEffect(() => {
     if (mounted && !isLoading && !isAuthenticated) {
-      router.replace("/login");
+      router.replace("/");
+      openLogin();
     }
-  }, [mounted, isLoading, isAuthenticated, router]);
+  }, [mounted, isLoading, isAuthenticated, router, openLogin]);
 
   function handleSignOut() {
     logout();
