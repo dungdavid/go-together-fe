@@ -22,7 +22,7 @@ export function LandingPage() {
           <div className="flex flex-wrap items-center gap-4 pt-1">
             <Link
               href="/register"
-              className="rounded-full bg-primary-deep px-6 py-3 text-sm font-semibold text-white shadow-[0_0_24px_-4px_rgba(255,90,60,0.45)] transition-all hover:brightness-110 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring/50"
+              className="rounded-full bg-primary-deep px-6 py-3 text-sm font-semibold text-white transition-all hover:brightness-110 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring/50"
             >
               Bắt đầu ghi lại hành trình
             </Link>
@@ -127,7 +127,7 @@ export function LandingPage() {
         </h2>
         <Link
           href="/register"
-          className="mt-8 inline-block rounded-full bg-primary-deep px-7 py-3.5 text-sm font-semibold text-white shadow-[0_0_24px_-4px_rgba(255,90,60,0.45)] transition-all hover:brightness-110 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-background/50"
+          className="mt-8 inline-block rounded-full bg-primary-deep px-7 py-3.5 text-sm font-semibold text-white transition-all hover:brightness-110 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-background/50"
         >
           Tạo nhật ký miễn phí
         </Link>

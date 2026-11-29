@@ -15,7 +15,7 @@ export function LandingHeader() {
         </Link>
         <Link
           href="/register"
-          className="whitespace-nowrap rounded-full bg-primary-deep px-4 py-2 text-sm font-medium text-white shadow-[0_0_20px_-4px_rgba(255,90,60,0.4)] transition-all hover:brightness-110 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring/50"
+          className="whitespace-nowrap rounded-full bg-primary-deep px-4 py-2 text-sm font-medium text-white transition-all hover:brightness-110 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring/50"
         >
           Bắt đầu
         </Link>

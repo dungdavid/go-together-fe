@@ -13,7 +13,7 @@ export const LandscapePassCard = forwardRef<
   return (
     <div
       ref={ref}
-      className="flex w-full flex-col overflow-hidden rounded-2xl border shadow-[0_25px_60px_rgba(0,0,0,0.8),0_0_35px_rgba(255,90,60,0.14)] md:flex-row"
+      className="flex w-full flex-col overflow-hidden rounded-2xl border shadow-[0_25px_60px_rgba(0,0,0,0.8)] md:flex-row"
       style={{ borderColor: style.borderColor, color: style.textColor }}
     >
       {/* MAIN PART */}
@@ -45,7 +45,7 @@ export const LandscapePassCard = forwardRef<
           <h3 className="mt-0.5 font-heading text-xl font-bold tracking-tight sm:text-2xl">{data.passengerLabel}</h3>
         </div>
 
-        <div className="my-4 flex items-center justify-between rounded-xl border p-3" style={{ borderColor: style.borderColor, backgroundColor: "rgba(255,255,255,0.02)" }}>
+        <div className="my-4 flex items-center justify-between border-y border-dashed py-3" style={{ borderColor: style.borderColor }}>
           <div className="flex flex-col">
             <span className="font-mono text-2xl font-extrabold tracking-tight sm:text-3xl">HAN</span>
             <span className="text-xs" style={{ color: style.mutedTextColor }}>Hà Nội · {data.sinceYear}</span>
@@ -54,7 +54,7 @@ export const LandscapePassCard = forwardRef<
             <div className="relative flex w-full items-center justify-center">
               <div className="absolute top-1/2 w-full border-t border-dashed" style={{ borderColor: `${style.accentColor}66` }} />
               <div
-                className="relative z-10 flex size-7 items-center justify-center rounded-full border shadow-[0_0_12px_rgba(255,90,60,0.3)]"
+                className="relative z-10 flex size-7 items-center justify-center rounded-full border"
                 style={{ borderColor: `${style.accentColor}80`, color: style.accentColor, backgroundColor: "rgba(0,0,0,0.2)" }}
               >
                 <svg className="size-3.5 rotate-90" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" viewBox="0 0 24 24">
@@ -141,7 +141,7 @@ export const LandscapePassCard = forwardRef<
         {layers.featuredBadge && (
           <div className="relative my-3 py-1">
             <div
-              className="flex size-20 -rotate-12 select-none flex-col items-center justify-center rounded-full border-2 border-dashed shadow-[0_0_15px_rgba(255,90,60,0.15)]"
+              className="flex size-20 -rotate-12 select-none flex-col items-center justify-center rounded-full border-2 border-dashed"
               style={{ borderColor: `${style.accentColor}b3`, color: style.accentColor, backgroundColor: `${style.accentColor}05` }}
             >
               <div className="flex items-center gap-0.5 text-[8px] font-mono">
