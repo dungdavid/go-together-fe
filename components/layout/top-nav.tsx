@@ -7,10 +7,12 @@ import { cn } from "@/lib/utils";
 import { topNavItems } from "@/components/layout/top-nav-items";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { useAuth } from "@/lib/auth-context";
+import { useAuthModal } from "@/lib/auth-modal-context";
 
 export function TopNav() {
   const pathname = usePathname();
   const { user, isAuthenticated } = useAuth();
+  const { openLogin } = useAuthModal();
   const initials = user ? initialsFor(user.displayName) : null;
 
   return (
@@ -73,13 +75,24 @@ export function TopNav() {
 
           <ThemeToggle />
 
-          <Link
-            href={isAuthenticated ? "/profile" : "/login"}
-            aria-label={isAuthenticated ? "Hồ sơ" : "Đăng nhập"}
-            className="flex size-8 shrink-0 items-center justify-center rounded-full bg-primary/15 text-primary"
-          >
-            {initials ? <span className="text-[11px] font-bold">{initials}</span> : <User className="size-[18px]" />}
-          </Link>
+          {isAuthenticated ? (
+            <Link
+              href="/profile"
+              aria-label="Hồ sơ"
+              className="flex size-8 shrink-0 items-center justify-center rounded-full bg-primary/15 text-primary"
+            >
+              {initials ? <span className="text-[11px] font-bold">{initials}</span> : <User className="size-[18px]" />}
+            </Link>
+          ) : (
+            <button
+              type="button"
+              onClick={openLogin}
+              aria-label="Đăng nhập"
+              className="flex size-8 shrink-0 items-center justify-center rounded-full bg-primary/15 text-primary"
+            >
+              <User className="size-[18px]" />
+            </button>
+          )}
         </div>
       </div>
     </header>

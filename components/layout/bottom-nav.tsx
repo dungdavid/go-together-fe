@@ -6,17 +6,19 @@ import { Plus } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { navItems } from "@/components/layout/nav-items";
 import { useAuth } from "@/lib/auth-context";
+import { useAuthModal } from "@/lib/auth-modal-context";
 
 export function BottomNav() {
   const pathname = usePathname();
   const { isAuthenticated } = useAuth();
+  const { openLogin } = useAuthModal();
   const [left, right] = [navItems.slice(0, 2), navItems.slice(2)];
 
   return (
     <nav className="md:hidden fixed inset-x-0 bottom-0 z-40 border-t border-border bg-card/95 backdrop-blur supports-[backdrop-filter]:bg-card/80">
       <div className="relative mx-auto flex h-16 max-w-md items-center justify-between px-4">
         {left.map((item) => (
-          <NavLink key={item.href} item={item} pathname={pathname} isAuthenticated={isAuthenticated} />
+          <NavLink key={item.href} item={item} pathname={pathname} isAuthenticated={isAuthenticated} onLoginRequired={openLogin} />
         ))}
 
         <Link
@@ -29,7 +31,7 @@ export function BottomNav() {
         <span className="w-14" aria-hidden />
 
         {right.map((item) => (
-          <NavLink key={item.href} item={item} pathname={pathname} isAuthenticated={isAuthenticated} />
+          <NavLink key={item.href} item={item} pathname={pathname} isAuthenticated={isAuthenticated} onLoginRequired={openLogin} />
         ))}
       </div>
     </nav>
@@ -40,23 +42,33 @@ function NavLink({
   item,
   pathname,
   isAuthenticated,
+  onLoginRequired,
 }: {
   item: (typeof navItems)[number];
   pathname: string;
   isAuthenticated: boolean;
+  onLoginRequired: () => void;
 }) {
-  const href = item.href === "/profile" && !isAuthenticated ? "/login" : item.href;
   const isActive = item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
   const Icon = item.icon;
+  const needsLogin = item.href === "/profile" && !isAuthenticated;
+
+  const className = cn(
+    "flex flex-col items-center gap-1 px-3 py-1.5 text-xs font-medium min-w-[48px] min-h-[48px] justify-center",
+    isActive ? "text-primary-strong font-semibold" : "text-muted-foreground",
+  );
+
+  if (needsLogin) {
+    return (
+      <button type="button" onClick={onLoginRequired} className={className}>
+        <Icon className="size-5" />
+        {item.label}
+      </button>
+    );
+  }
 
   return (
-    <Link
-      href={href}
-      className={cn(
-        "flex flex-col items-center gap-1 px-3 py-1.5 text-xs font-medium min-w-[48px] min-h-[48px] justify-center",
-        isActive ? "text-primary-strong font-semibold" : "text-muted-foreground"
-      )}
-    >
+    <Link href={item.href} className={className}>
       <Icon className="size-5" />
       {item.label}
     </Link>

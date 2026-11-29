@@ -1,8 +1,6 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { useRouter } from "next/navigation";
-import Link from "next/link";
 import {
   AlertCircle,
   AtSign,
@@ -16,6 +14,7 @@ import {
   X,
   XCircle,
 } from "lucide-react";
+import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 import { useAuth } from "@/lib/auth-context";
 
@@ -38,8 +37,15 @@ function passwordStrength(password: string): { score: 0 | 1 | 2 | 3 | 4; label: 
   return { score: score as 0 | 1 | 2 | 3 | 4, label: labels[score] };
 }
 
-export function RegisterForm({ isModal }: { isModal: boolean }) {
-  const router = useRouter();
+export function RegisterForm({
+  onSuccess,
+  onClose,
+  onSwitchToLogin,
+}: {
+  onSuccess: () => void;
+  onClose: () => void;
+  onSwitchToLogin: () => void;
+}) {
   const { register, checkUsername } = useAuth();
   const [displayName, setDisplayName] = useState("");
   const [username, setUsername] = useState("");
@@ -78,18 +84,14 @@ export function RegisterForm({ isModal }: { isModal: boolean }) {
     password.length >= 8 &&
     !isSubmitting;
 
-  function close() {
-    if (isModal) router.back();
-    else router.push("/");
-  }
-
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     if (!canSubmit) return;
     setIsSubmitting(true);
     try {
       await register(displayName.trim(), username, password);
-      router.push("/");
+      toast.success("Tạo tài khoản thành công!");
+      onSuccess();
     } catch (err) {
       setError(err instanceof Error ? err.message : "Tạo tài khoản thất bại");
     } finally {
@@ -101,15 +103,13 @@ export function RegisterForm({ isModal }: { isModal: boolean }) {
     <div className="relative w-full max-w-[440px] overflow-hidden rounded-3xl bg-card p-8 shadow-2xl">
       <div className="pointer-events-none absolute -top-24 left-1/2 h-64 w-80 -translate-x-1/2 rounded-full bg-gradient-to-b from-primary/25 via-primary/5 to-transparent blur-2xl" />
 
-      {isModal && (
-        <button
-          aria-label="Đóng cửa sổ"
-          onClick={close}
-          className="absolute right-6 top-6 z-10 flex size-9 items-center justify-center rounded-full bg-muted text-muted-foreground transition-all hover:bg-muted/70 hover:text-foreground active:scale-95"
-        >
-          <X className="size-5" />
-        </button>
-      )}
+      <button
+        aria-label="Đóng cửa sổ"
+        onClick={onClose}
+        className="absolute right-6 top-6 z-10 flex size-9 items-center justify-center rounded-full bg-muted text-muted-foreground transition-all hover:bg-muted/70 hover:text-foreground active:scale-95"
+      >
+        <X className="size-5" />
+      </button>
 
       <div className="relative z-10 flex flex-col items-start gap-3">
         <div className="flex size-11 items-center justify-center rounded-2xl bg-gradient-to-br from-primary/30 to-entity-shared/20 text-primary shadow-[0_0_24px_-2px_rgba(255,90,60,0.35)]">
@@ -242,9 +242,13 @@ export function RegisterForm({ isModal }: { isModal: boolean }) {
 
         <div className="pt-2 text-center text-sm text-muted-foreground">
           <span>Đã có tài khoản? </span>
-          <Link href="/login" className="ml-1 font-semibold text-primary transition-colors hover:brightness-110">
+          <button
+            type="button"
+            onClick={onSwitchToLogin}
+            className="ml-1 font-semibold text-primary transition-colors hover:brightness-110"
+          >
             Đăng nhập
-          </Link>
+          </button>
         </div>
       </form>
     </div>
