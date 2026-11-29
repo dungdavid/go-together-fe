@@ -4,7 +4,7 @@ import { LandscapePassCard } from "@/components/boarding-pass/landscape-pass-car
 import { buildBoardingPassData } from "@/lib/boarding-pass-data";
 import { journeyStats, foodStats, regionProgress } from "@/lib/dashboard-data";
 
-const samplePass = buildBoardingPassData({ passengerLabel: "Tobe continue..." });
+const samplePass = buildBoardingPassData({});
 
 export function LandingPage() {
   return (

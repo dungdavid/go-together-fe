@@ -39,7 +39,7 @@ export const LandscapePassCard = forwardRef<
         </div>
 
         <div className="pt-3">
-          <span className="block font-label text-[10px] font-medium uppercase tracking-widest" style={{ color: style.mutedTextColor }}>
+          <span className="block font-label text-[11px] font-medium uppercase tracking-widest" style={{ color: style.mutedTextColor }}>
             Hành khách
           </span>
           <h3 className="mt-0.5 font-heading text-xl font-bold tracking-tight sm:text-2xl">{data.passengerLabel}</h3>
@@ -62,7 +62,7 @@ export const LandscapePassCard = forwardRef<
                 </svg>
               </div>
             </div>
-            <span className="mt-1 font-mono text-[9px] uppercase tracking-wider" style={{ color: style.accentColor }}>
+            <span className="mt-1 font-mono text-[11px] uppercase tracking-wider" style={{ color: style.accentColor }}>
               Chuyến bay kỷ niệm
             </span>
           </div>
@@ -85,7 +85,7 @@ export const LandscapePassCard = forwardRef<
         </div>
 
         {layers.regionStats && (
-          <div className="mt-1 flex flex-col justify-between gap-2 border-t pt-3 font-mono text-[10px] sm:flex-row sm:items-center" style={{ borderColor: style.borderColor }}>
+          <div className="mt-1 flex flex-col justify-between gap-2 border-t pt-3 font-mono text-[11px] sm:flex-row sm:items-center" style={{ borderColor: style.borderColor }}>
             <div className="flex items-center gap-2" style={{ color: style.mutedTextColor }}>
               {data.regionPercents.map((r, i) => (
                 <span key={r.label} className="flex items-center gap-2">
@@ -98,8 +98,8 @@ export const LandscapePassCard = forwardRef<
             </div>
             <div className="flex items-center gap-2.5">
               <LegendDot color="#FB7185" label={`Chung ${data.shared}`} />
-              <LegendDot color="#38BDF8" label={`Đình Dũng ${data.partnerA}`} />
-              <LegendDot color="#A78BFA" label={`Đình Dũng ${data.partnerB}`} />
+              <LegendDot color="#38BDF8" label={`Bạn trai ${data.partnerA}`} />
+              <LegendDot color="#A78BFA" label={`Bạn gái ${data.partnerB}`} />
             </div>
           </div>
         )}
@@ -123,16 +123,16 @@ export const LandscapePassCard = forwardRef<
       >
         <div className="grid w-full grid-cols-3 gap-2 pt-1 md:grid-cols-1">
           <div className="flex flex-col items-center">
-            <span className="font-mono text-[9px] uppercase tracking-wider text-zinc-500">CỔNG</span>
+            <span className="font-mono text-[11px] uppercase tracking-wider text-zinc-400">CỔNG</span>
             <span className="font-mono text-sm font-bold">{data.gateCode}</span>
           </div>
           <div className="flex flex-col items-center">
-            <span className="font-mono text-[9px] uppercase tracking-wider text-zinc-500">GHẾ</span>
+            <span className="font-mono text-[11px] uppercase tracking-wider text-zinc-400">GHẾ</span>
             <span className="font-mono text-sm font-bold" style={{ color: style.accentColor }}>2A &amp; 2B</span>
           </div>
           <div className="flex flex-col items-center">
-            <span className="font-mono text-[9px] uppercase tracking-wider text-zinc-500">HẠNG VÉ</span>
-            <span className="mt-0.5 rounded-full border border-amber-500/20 bg-amber-500/10 px-2 py-0.5 font-mono text-[9px] font-semibold tracking-wider text-amber-300">
+            <span className="font-mono text-[11px] uppercase tracking-wider text-zinc-400">HẠNG VÉ</span>
+            <span className="mt-0.5 rounded-full border border-amber-500/20 bg-amber-500/10 px-2 py-0.5 font-mono text-[11px] font-semibold tracking-wider text-amber-300">
               SOULMATE
             </span>
           </div>
@@ -161,7 +161,7 @@ export const LandscapePassCard = forwardRef<
               <span key={i} className="inline-block bg-zinc-300" style={{ width: `${w}px`, height: `${24 + (i % 3) * 2}px` }} />
             ))}
           </div>
-          <span className="mt-1 font-mono text-[9px] tracking-widest text-zinc-500">{data.barcodeCode}</span>
+          <span className="mt-1 font-mono text-[11px] tracking-widest text-zinc-400">{data.barcodeCode}</span>
         </div>
       </div>
     </div>
@@ -183,7 +183,7 @@ function StatCol({
 }) {
   return (
     <div className="flex flex-col">
-      <span className="font-label text-[9px] uppercase tracking-wider" style={{ color: style.mutedTextColor }}>
+      <span className="font-label text-[11px] uppercase tracking-wider" style={{ color: style.mutedTextColor }}>
         {label}
       </span>
       <span className="mt-0.5 font-heading text-lg font-bold tracking-tight" style={{ color: accent ? style.accentColor : style.textColor }}>
