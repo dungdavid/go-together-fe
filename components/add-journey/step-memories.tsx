@@ -2,7 +2,7 @@
 
 import { useRef, useState, type DragEvent } from "react";
 import Image from "next/image";
-import { ImagePlus, Lock, Globe, Star, X } from "lucide-react";
+import { ImagePlus, Lock, Globe, Star, X, Heart } from "lucide-react";
 import { DraftPatch, DraftPhoto, JourneyDraft, makeId } from "@/components/add-journey/journey-draft";
 import { cn } from "@/lib/utils";
 
@@ -124,7 +124,14 @@ export function StepMemories({
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
             {draft.photos.map((photo) => (
               <div key={photo.id} className="group relative aspect-[4/3] overflow-hidden rounded-2xl border border-border bg-muted">
-                <Image src={photo.previewUrl} alt="" fill unoptimized className="object-cover" />
+                <Image
+                  src={photo.previewUrl}
+                  alt=""
+                  fill
+                  unoptimized
+                  className="object-cover transition-transform duration-300 group-hover:scale-105"
+                />
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
                 {photo.isCover ? (
                   <span className="absolute left-2 top-2 flex items-center gap-1 rounded-full bg-amber-500 px-2 py-0.5 text-[10px] font-bold text-black">
                     <Star className="size-3" fill="currentColor" />
@@ -155,7 +162,8 @@ export function StepMemories({
 
       <section className="space-y-2">
         <div className="flex items-center justify-between">
-          <label className="text-sm font-medium" htmlFor="trip-story">
+          <label className="flex items-center gap-2 text-sm font-medium" htmlFor="trip-story">
+            <Heart className="size-[18px] text-entity-shared" />
             Câu chuyện hành trình
           </label>
           <span className="text-xs text-muted-foreground">Giọng văn tự do</span>
@@ -167,7 +175,7 @@ export function StepMemories({
           value={draft.story}
           onChange={(e) => onChange({ story: e.target.value })}
           placeholder="Cảm xúc, thời tiết, hoặc khoảnh khắc bất ngờ nhất..."
-          className="w-full resize-none rounded-2xl bg-muted/50 p-4 text-sm leading-relaxed outline-none ring-primary/40 focus:ring-2"
+          className="w-full resize-none rounded-2xl border border-border bg-muted/50 p-4 text-sm leading-relaxed shadow-inner outline-none transition-colors focus:border-primary focus:ring-1 focus:ring-primary/40"
         />
         <div className="flex items-center justify-between px-1 text-xs text-muted-foreground">
           <span className="italic">Gợi ý: Cảm xúc, thời tiết, hoặc khoảnh khắc bất ngờ nhất...</span>
