@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, useState, type DragEvent } from "react";
 import Image from "next/image";
 import { ImagePlus, Lock, Globe, Star, X } from "lucide-react";
 import { DraftPatch, DraftPhoto, JourneyDraft, makeId } from "@/components/add-journey/journey-draft";
@@ -17,6 +17,25 @@ export function StepMemories({
   onChange: (patch: DraftPatch) => void;
 }) {
   const fileInputRef = useRef<HTMLInputElement>(null);
+
+  const [isDraggingOver, setIsDraggingOver] = useState(false);
+
+  function handleDragOver(e: DragEvent<HTMLDivElement>) {
+    e.preventDefault();
+    if (draft.photos.length >= MAX_PHOTOS) return;
+    setIsDraggingOver(true);
+  }
+
+  function handleDragLeave(e: DragEvent<HTMLDivElement>) {
+    e.preventDefault();
+    setIsDraggingOver(false);
+  }
+
+  function handleDrop(e: DragEvent<HTMLDivElement>) {
+    e.preventDefault();
+    setIsDraggingOver(false);
+    addFiles(e.dataTransfer.files);
+  }
 
   function setPhotos(updater: (prev: DraftPhoto[]) => DraftPhoto[]) {
     onChange((prev) => ({ photos: updater(prev.photos) }));
@@ -57,8 +76,8 @@ export function StepMemories({
       <section className="space-y-3">
         <div className="flex items-center justify-between">
           <h3 className="text-sm font-medium">Ảnh kỷ niệm</h3>
-          <span className="text-xs uppercase tracking-wider text-muted-foreground">
-            Đã thêm {draft.photos.length}/{MAX_PHOTOS} ảnh
+          <span className="text-xs uppercase tracking-widest text-muted-foreground">
+            Đã tải {draft.photos.length}/{MAX_PHOTOS} ảnh
           </span>
         </div>
 
@@ -73,22 +92,33 @@ export function StepMemories({
             e.target.value = "";
           }}
         />
-        <button
-          type="button"
+        <div
+          role="button"
+          tabIndex={0}
           onClick={() => fileInputRef.current?.click()}
-          disabled={draft.photos.length >= MAX_PHOTOS}
-          className="flex w-full items-center gap-3 rounded-2xl border-2 border-dashed border-border bg-muted/30 p-4 text-left transition-colors hover:border-primary/50 hover:bg-muted/50 disabled:cursor-not-allowed disabled:opacity-60"
+          onKeyDown={(e) => {
+            if (e.key === "Enter" || e.key === " ") fileInputRef.current?.click();
+          }}
+          onDragOver={handleDragOver}
+          onDragLeave={handleDragLeave}
+          onDrop={handleDrop}
+          aria-disabled={draft.photos.length >= MAX_PHOTOS}
+          className={cn(
+            "group flex w-full cursor-pointer flex-col items-center gap-2 rounded-2xl border-2 border-dashed p-5 text-center transition-all",
+            isDraggingOver ? "border-primary bg-muted/60" : "border-border bg-muted/30 hover:border-primary/50 hover:bg-muted/50",
+            draft.photos.length >= MAX_PHOTOS && "pointer-events-none cursor-not-allowed opacity-60",
+          )}
         >
-          <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
-            <ImagePlus className="size-5" />
+          <div className="flex size-12 items-center justify-center rounded-2xl border border-primary/20 bg-primary/10 text-primary transition-all group-hover:scale-105 group-hover:shadow-[0_0_24px_-4px_rgba(255,90,60,0.4)]">
+            <ImagePlus className="size-[26px]" />
           </div>
-          <div className="flex flex-col">
-            <span className="text-sm font-medium">Chọn ảnh từ thiết bị</span>
-            <span className="text-xs text-muted-foreground">
-              Có thể chọn nhiều ảnh cùng lúc — ảnh sẽ được tải lên khi bạn lưu chuyến đi
-            </span>
+          <div className="space-y-0.5">
+            <p className="text-sm text-foreground/90">
+              Kéo thả ảnh vào đây hoặc <span className="font-medium text-primary">dán liên kết</span> Google Photos / Imgur
+            </p>
+            <p className="text-xs text-muted-foreground">Hỗ trợ JPG, PNG, WebP · Tối đa {MAX_PHOTOS} ảnh · 10MB/ảnh</p>
           </div>
-        </button>
+        </div>
 
         {draft.photos.length > 0 && (
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
