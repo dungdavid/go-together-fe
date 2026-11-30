@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
-import { ArrowLeft, ArrowRight, Bookmark, Check, ChevronDown, Eye, Save, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, Bookmark, Check, ChevronDown, Eye, Save, Sparkles, X } from "lucide-react";
 import { StepperPills } from "@/components/add-journey/stepper-pills";
 import { StepDestination } from "@/components/add-journey/step-destination";
 import { StepExperiences } from "@/components/add-journey/step-experiences";
@@ -98,7 +98,7 @@ export function AddJourneyWizard({ isModal }: { isModal: boolean }) {
         >
           <div className="pointer-events-none absolute inset-x-0 top-0 h-44 bg-[radial-gradient(circle_at_50%_0%,rgba(255,90,60,0.16)_0%,rgba(0,0,0,0)_75%)]" />
 
-          <header className="relative flex shrink-0 flex-col gap-4 bg-secondary/40 px-8 pb-5 pt-7">
+          <header className="relative flex shrink-0 flex-col gap-4 border-b border-border bg-secondary/40 px-8 pb-5 pt-7">
             <div className="flex items-start justify-between">
               <div className="flex flex-col">
                 <div className="flex items-center gap-2">
@@ -121,20 +121,36 @@ export function AddJourneyWizard({ isModal }: { isModal: boolean }) {
             </div>
           </header>
 
-          <div className="grid min-h-0 flex-1 grid-cols-12 overflow-y-auto">
+          <div className="grid min-h-0 flex-1 grid-cols-12 divide-x divide-border overflow-y-auto">
             <section className="col-span-7 space-y-6 px-8 py-6">{stepContent}</section>
-            <aside className="col-span-5 flex flex-col justify-between bg-muted/30 px-6 py-6">
+            <aside className="col-span-5 flex flex-col justify-between bg-background/60 px-6 py-6">
               <div className="space-y-4">
-                <div className="flex items-center gap-2">
-                  <span className="size-2 animate-pulse rounded-full bg-primary" />
-                  <span className="text-xs font-bold uppercase tracking-widest text-muted-foreground">Xem trước thẻ hành trình</span>
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-2">
+                    <span className="size-2 animate-pulse rounded-full bg-primary" />
+                    <span className="text-xs font-bold uppercase tracking-widest text-muted-foreground">Xem trước thẻ hành trình</span>
+                  </div>
+                  <span className="rounded bg-muted px-2 py-0.5 text-xs text-muted-foreground">Thời gian thực</span>
                 </div>
                 <LivePreviewCard draft={draft} step={step} />
+                {step === 3 && (
+                  <div className="flex items-start gap-3 rounded-2xl border border-primary/20 bg-gradient-to-br from-primary/10 via-card to-transparent p-3.5">
+                    <div className="flex size-8 shrink-0 items-center justify-center rounded-xl bg-primary/20 text-primary">
+                      <Sparkles className="size-[18px]" />
+                    </div>
+                    <div className="space-y-0.5">
+                      <h4 className="text-sm font-semibold">Sẵn sàng lưu ký!</h4>
+                      <p className="text-xs leading-snug text-muted-foreground">
+                        Chuyến đi thứ {journeyStats.destinationsCount + 1} của bạn sẽ được đồng bộ vào Bản đồ và dòng Hành trình lũy kế.
+                      </p>
+                    </div>
+                  </div>
+                )}
               </div>
             </aside>
           </div>
 
-          <footer className="relative flex shrink-0 items-center justify-between bg-secondary/40 px-8 py-4">
+          <footer className="relative flex shrink-0 items-center justify-between border-t border-border bg-secondary/40 px-8 py-4">
             {createJourney.isError && (
               <p className="absolute -top-8 left-8 text-xs font-medium text-destructive">
                 {createJourney.error instanceof Error ? createJourney.error.message : "Có lỗi xảy ra, vui lòng thử lại"}
