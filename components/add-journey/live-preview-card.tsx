@@ -10,12 +10,23 @@ export function LivePreviewCard({ draft, step }: { draft: JourneyDraft; step: 1 
   const perspective = perspectiveConfig(draft.perspective);
   const subRegion = draft.province ? provinceSubRegion[draft.province] : undefined;
   const cover = draft.photos.find((p) => p.isCover) ?? draft.photos[0];
+  const tripDateLabel = (() => {
+    if (!draft.startDate) return null;
+    const parsed = new Date(draft.startDate);
+    return Number.isNaN(parsed.getTime()) ? null : `Th${parsed.getMonth() + 1}/${parsed.getFullYear()}`;
+  })();
 
   return (
-    <div className="overflow-hidden rounded-3xl border border-border bg-card shadow-sm">
+    <div className="group relative overflow-hidden rounded-3xl border border-border bg-card shadow-2xl transition-all duration-300">
       <div className="relative h-36 w-full bg-muted sm:h-48">
         {cover ? (
-          <Image src={cover.previewUrl} alt={draft.placeName || "Ảnh bìa"} fill className="object-cover" unoptimized />
+          <Image
+            src={cover.previewUrl}
+            alt={draft.placeName || "Ảnh bìa"}
+            fill
+            className="object-cover transition-transform duration-700 group-hover:scale-105"
+            unoptimized
+          />
         ) : (
           <div className="flex size-full items-center justify-center bg-gradient-to-br from-muted to-secondary">
             <MapPin className="size-8 text-muted-foreground/40" />
@@ -24,10 +35,15 @@ export function LivePreviewCard({ draft, step }: { draft: JourneyDraft; step: 1 
         <div className="absolute inset-0 bg-gradient-to-t from-card via-card/10 to-transparent" />
 
         <div className="absolute inset-x-3 top-3 flex items-center justify-between gap-2">
-          <span className={cn("inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold backdrop-blur-md", perspective.bgClass, perspective.textClass)}>
-            <Heart className="size-3" fill="currentColor" />
-            {perspective.label}
-          </span>
+          <div className="flex items-center gap-1.5">
+            <span className={cn("inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold backdrop-blur-md", perspective.bgClass, perspective.textClass)}>
+              <Heart className="size-3" fill="currentColor" />
+              {perspective.label}
+            </span>
+            {tripDateLabel && (
+              <span className="rounded-full bg-black/40 px-2 py-1 text-xs font-medium text-white/80 backdrop-blur-md">{tripDateLabel}</span>
+            )}
+          </div>
           {step === 3 && draft.memorableRating > 0 && (
             <span className="flex items-center gap-1 rounded-full bg-black/50 px-2 py-0.5 text-xs font-semibold text-white backdrop-blur-md">
               <Star className="size-3" fill="currentColor" />
@@ -35,6 +51,15 @@ export function LivePreviewCard({ draft, step }: { draft: JourneyDraft; step: 1 
             </span>
           )}
         </div>
+        {step === 3 && cover && draft.province && (
+          <div className="absolute bottom-3 left-4 flex items-center gap-1.5 text-white/90">
+            <MapPin className="size-[15px] text-primary" />
+            <span className="text-xs font-semibold uppercase tracking-widest">
+              {draft.province}
+              {subRegion ? ` · ${subRegion}` : ""}
+            </span>
+          </div>
+        )}
       </div>
 
       <div className="space-y-3 p-4">
