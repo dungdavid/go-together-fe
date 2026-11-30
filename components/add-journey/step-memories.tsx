@@ -2,12 +2,31 @@
 
 import { useRef, useState, type DragEvent } from "react";
 import Image from "next/image";
-import { ImagePlus, Lock, Globe, Star, X, Heart } from "lucide-react";
+import { ImagePlus, Lock, Globe, Star, X, Heart, ChevronRight, Check } from "lucide-react";
 import { DraftPatch, DraftPhoto, JourneyDraft, makeId } from "@/components/add-journey/journey-draft";
 import { cn } from "@/lib/utils";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 
 const MAX_PHOTOS = 15;
 const MAX_STORY = 500;
+
+const RATING_LEVELS = [
+  { value: 1, label: "Bình thường" },
+  { value: 2, label: "Hơi đáng nhớ" },
+  { value: 3, label: "Đáng nhớ" },
+  { value: 4, label: "Rất đáng nhớ" },
+  { value: 5, label: "Cực kỳ đáng nhớ" },
+] as const;
+
+function ratingLabel(rating: number): string {
+  return RATING_LEVELS.find((level) => level.value === rating)?.label ?? "Chưa đánh giá";
+}
 
 export function StepMemories({
   draft,
@@ -186,57 +205,83 @@ export function StepMemories({
       </section>
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-        <section className="space-y-2.5 rounded-2xl bg-muted/50 p-4">
-          <div className="flex items-center justify-between">
-            <span className="text-sm font-medium">Mức độ đáng nhớ</span>
-            {draft.memorableRating === 5 && (
-              <span className="rounded-full bg-primary/15 px-2 py-0.5 text-xs font-semibold text-primary">
-                Cực kỳ đáng nhớ ✨
-              </span>
-            )}
-          </div>
-          <div className="flex items-center gap-1.5 text-primary">
-            {[1, 2, 3, 4, 5].map((n) => (
-              <button
-                key={n}
-                type="button"
-                aria-label={`${n} sao`}
-                onClick={() => onChange({ memorableRating: n })}
-                className="transition-transform hover:scale-110"
+        <DropdownMenu>
+          <DropdownMenuTrigger className="flex w-full flex-col gap-3 rounded-2xl bg-muted/50 p-4 text-left transition-colors hover:bg-muted/70">
+            <div className="flex items-center justify-between">
+              <span className="text-sm font-medium text-muted-foreground">Đáng nhớ</span>
+              <ChevronRight className="size-4 text-muted-foreground" />
+            </div>
+            <div className="space-y-1">
+              <div className="flex items-center gap-1 text-primary">
+                {[1, 2, 3, 4, 5].map((n) => (
+                  <Star key={n} className={cn("size-5", n <= draft.memorableRating ? "fill-primary" : "fill-none text-muted-foreground")} />
+                ))}
+              </div>
+              <p className="text-xs font-medium text-muted-foreground">{ratingLabel(draft.memorableRating)}</p>
+            </div>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent align="start" className="w-56">
+            <DropdownMenuLabel>Chọn mức độ</DropdownMenuLabel>
+            {RATING_LEVELS.map((level) => (
+              <DropdownMenuItem
+                key={level.value}
+                onClick={() => onChange({ memorableRating: level.value })}
+                className={cn("justify-between", draft.memorableRating === level.value && "bg-primary/15 text-primary")}
               >
-                <Star className={cn("size-6", n <= draft.memorableRating ? "fill-primary" : "fill-none text-muted-foreground")} />
-              </button>
+                <span>{level.label}</span>
+                {draft.memorableRating === level.value ? (
+                  <Check className="size-4" />
+                ) : (
+                  <span className="text-xs text-muted-foreground">{level.value}★</span>
+                )}
+              </DropdownMenuItem>
             ))}
-          </div>
-        </section>
+          </DropdownMenuContent>
+        </DropdownMenu>
 
-        <section className="space-y-2.5 rounded-2xl bg-muted/50 p-4">
-          <span className="block text-sm font-medium">Ai được xem?</span>
-          <div className="grid grid-cols-2 gap-1.5 rounded-xl bg-background/60 p-1">
-            <button
-              type="button"
-              onClick={() => onChange({ privacy: "public" })}
-              className={cn(
-                "flex items-center justify-center gap-1.5 rounded-lg py-1.5 text-sm font-medium transition-colors",
-                draft.privacy === "public" ? "bg-card shadow-sm" : "text-muted-foreground",
-              )}
-            >
-              <Globe className="size-4" />
-              Công khai
-            </button>
-            <button
-              type="button"
+        <DropdownMenu>
+          <DropdownMenuTrigger className="flex w-full flex-col gap-3 rounded-2xl bg-muted/50 p-4 text-left transition-colors hover:bg-muted/70">
+            <div className="flex items-center justify-between">
+              <span className="text-sm font-medium text-muted-foreground">Người xem</span>
+              <ChevronRight className="size-4 text-muted-foreground" />
+            </div>
+            <div className="space-y-1">
+              <span
+                className={cn(
+                  "inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-sm font-medium",
+                  draft.privacy === "private" ? "bg-entity-shared/15 text-entity-shared" : "bg-primary/15 text-primary",
+                )}
+              >
+                {draft.privacy === "private" ? <Lock className="size-[15px]" /> : <Globe className="size-[15px]" />}
+                {draft.privacy === "private" ? "Chỉ hai đứa" : "Công khai"}
+              </span>
+              <p className="text-xs font-medium text-muted-foreground">
+                {draft.privacy === "private" ? "Riêng tư và an toàn" : "Ai có link đều có thể xem"}
+              </p>
+            </div>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent align="end" className="w-64">
+            <DropdownMenuLabel>Ai có thể xem kỷ niệm này?</DropdownMenuLabel>
+            <DropdownMenuItem onClick={() => onChange({ privacy: "public" })} className="items-start gap-2.5">
+              <Globe className="mt-0.5 size-[18px] shrink-0 text-muted-foreground" />
+              <div className="space-y-0.5">
+                <p className="font-medium text-foreground">Mọi người</p>
+                <p className="text-xs text-muted-foreground">Ai có link đều có thể xem.</p>
+              </div>
+            </DropdownMenuItem>
+            <DropdownMenuItem
               onClick={() => onChange({ privacy: "private" })}
-              className={cn(
-                "flex items-center justify-center gap-1.5 rounded-lg py-1.5 text-sm font-medium transition-colors",
-                draft.privacy === "private" ? "bg-card text-entity-shared shadow-sm" : "text-muted-foreground",
-              )}
+              className={cn("items-start gap-2.5", draft.privacy === "private" && "bg-entity-shared/10")}
             >
-              <Lock className="size-4" />
-              Chỉ hai đứa
-            </button>
-          </div>
-        </section>
+              <Lock className="mt-0.5 size-[18px] shrink-0 text-entity-shared" />
+              <div className="flex-1 space-y-0.5">
+                <p className="font-medium text-foreground">Chỉ hai đứa</p>
+                <p className="text-xs text-muted-foreground">Chỉ hai người trong kỷ niệm có thể xem.</p>
+              </div>
+              {draft.privacy === "private" && <Check className="mt-0.5 size-4 shrink-0 text-entity-shared" />}
+            </DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
       </div>
     </div>
   );
