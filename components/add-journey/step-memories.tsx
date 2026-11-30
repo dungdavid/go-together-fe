@@ -8,6 +8,7 @@ import { cn } from "@/lib/utils";
 import {
   DropdownMenu,
   DropdownMenuContent,
+  DropdownMenuGroup,
   DropdownMenuItem,
   DropdownMenuLabel,
   DropdownMenuTrigger,
@@ -221,21 +222,23 @@ export function StepMemories({
             </div>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="start" className="w-56">
-            <DropdownMenuLabel>Chọn mức độ</DropdownMenuLabel>
-            {RATING_LEVELS.map((level) => (
-              <DropdownMenuItem
-                key={level.value}
-                onClick={() => onChange({ memorableRating: level.value })}
-                className={cn("justify-between", draft.memorableRating === level.value && "bg-primary/15 text-primary")}
-              >
-                <span>{level.label}</span>
-                {draft.memorableRating === level.value ? (
-                  <Check className="size-4" />
-                ) : (
-                  <span className="text-xs text-muted-foreground">{level.value}★</span>
-                )}
-              </DropdownMenuItem>
-            ))}
+            <DropdownMenuGroup>
+              <DropdownMenuLabel>Chọn mức độ</DropdownMenuLabel>
+              {RATING_LEVELS.map((level) => (
+                <DropdownMenuItem
+                  key={level.value}
+                  onClick={() => onChange({ memorableRating: level.value })}
+                  className={cn("justify-between", draft.memorableRating === level.value && "bg-primary/15 text-primary")}
+                >
+                  <span>{level.label}</span>
+                  {draft.memorableRating === level.value ? (
+                    <Check className="size-4" />
+                  ) : (
+                    <span className="text-xs text-muted-foreground">{level.value}★</span>
+                  )}
+                </DropdownMenuItem>
+              ))}
+            </DropdownMenuGroup>
           </DropdownMenuContent>
         </DropdownMenu>
 
@@ -261,25 +264,27 @@ export function StepMemories({
             </div>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end" className="w-64">
-            <DropdownMenuLabel>Ai có thể xem kỷ niệm này?</DropdownMenuLabel>
-            <DropdownMenuItem onClick={() => onChange({ privacy: "public" })} className="items-start gap-2.5">
-              <Globe className="mt-0.5 size-[18px] shrink-0 text-muted-foreground" />
-              <div className="space-y-0.5">
-                <p className="font-medium text-foreground">Mọi người</p>
-                <p className="text-xs text-muted-foreground">Ai có link đều có thể xem.</p>
-              </div>
-            </DropdownMenuItem>
-            <DropdownMenuItem
-              onClick={() => onChange({ privacy: "private" })}
-              className={cn("items-start gap-2.5", draft.privacy === "private" && "bg-entity-shared/10")}
-            >
-              <Lock className="mt-0.5 size-[18px] shrink-0 text-entity-shared" />
-              <div className="flex-1 space-y-0.5">
-                <p className="font-medium text-foreground">Chỉ hai đứa</p>
-                <p className="text-xs text-muted-foreground">Chỉ hai người trong kỷ niệm có thể xem.</p>
-              </div>
-              {draft.privacy === "private" && <Check className="mt-0.5 size-4 shrink-0 text-entity-shared" />}
-            </DropdownMenuItem>
+            <DropdownMenuGroup>
+              <DropdownMenuLabel>Ai có thể xem kỷ niệm này?</DropdownMenuLabel>
+              <DropdownMenuItem onClick={() => onChange({ privacy: "public" })} className="items-start gap-2.5">
+                <Globe className="mt-0.5 size-[18px] shrink-0 text-muted-foreground" />
+                <div className="space-y-0.5">
+                  <p className="font-medium text-foreground">Mọi người</p>
+                  <p className="text-xs text-muted-foreground">Ai có link đều có thể xem.</p>
+                </div>
+              </DropdownMenuItem>
+              <DropdownMenuItem
+                onClick={() => onChange({ privacy: "private" })}
+                className={cn("items-start gap-2.5", draft.privacy === "private" && "bg-entity-shared/10")}
+              >
+                <Lock className="mt-0.5 size-[18px] shrink-0 text-entity-shared" />
+                <div className="flex-1 space-y-0.5">
+                  <p className="font-medium text-foreground">Chỉ hai đứa</p>
+                  <p className="text-xs text-muted-foreground">Chỉ hai người trong kỷ niệm có thể xem.</p>
+                </div>
+                {draft.privacy === "private" && <Check className="mt-0.5 size-4 shrink-0 text-entity-shared" />}
+              </DropdownMenuItem>
+            </DropdownMenuGroup>
           </DropdownMenuContent>
         </DropdownMenu>
       </div>
