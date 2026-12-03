@@ -7,6 +7,8 @@ import { Toaster } from "sonner";
 import { AuthProvider } from "@/lib/auth-context";
 import { AuthModalProvider } from "@/lib/auth-modal-context";
 import { AuthModal } from "@/components/auth/auth-modal";
+import { AddJourneyModalProvider } from "@/lib/add-journey-modal-context";
+import { AddJourneyModal } from "@/components/add-journey/add-journey-modal";
 
 function AppToaster() {
   const { resolvedTheme } = useTheme();
@@ -21,9 +23,12 @@ export function Providers({ children }: { children: React.ReactNode }) {
       <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
         <AuthProvider>
           <AuthModalProvider>
-            {children}
-            <AuthModal />
-            <AppToaster />
+            <AddJourneyModalProvider>
+              {children}
+              <AuthModal />
+              <AddJourneyModal />
+              <AppToaster />
+            </AddJourneyModalProvider>
           </AuthModalProvider>
         </AuthProvider>
       </ThemeProvider>

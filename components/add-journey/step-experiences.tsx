@@ -60,13 +60,13 @@ export function StepExperiences({
         <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
           Gợi ý {draft.province ? `cho ${draft.province}` : "chung"}
         </span>
-        <div className="flex items-center gap-2 overflow-x-auto pb-1">
+        <div className="flex items-center gap-2 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {suggestions.map((s) => (
             <button
               key={s}
               type="button"
               onClick={() => addItem(s)}
-              className="shrink-0 rounded-full bg-secondary px-3 py-1.5 text-xs font-medium text-muted-foreground transition-colors hover:bg-secondary/70 hover:text-foreground"
+              className="shrink-0 rounded-full bg-secondary px-3 py-1.5 text-xs font-medium text-muted-foreground transition-all duration-150 hover:bg-secondary/70 hover:text-foreground active:scale-95"
             >
               + {s}
             </button>
@@ -87,7 +87,11 @@ export function StepExperiences({
               <button
                 type="button"
                 onClick={() => cycleKind(item)}
-                className={cn("shrink-0 rounded-full px-2 py-0.5 text-xs font-medium", meta.bgClass, meta.textClass)}
+                className={cn(
+                  "shrink-0 rounded-full px-2 py-0.5 text-xs font-medium transition-transform active:scale-90",
+                  meta.bgClass,
+                  meta.textClass,
+                )}
                 title="Đổi loại"
               >
                 {meta.label}
@@ -101,12 +105,14 @@ export function StepExperiences({
               <button
                 type="button"
                 onClick={() => updateItem(item.id, { done: !item.done })}
-                className="flex shrink-0 items-center gap-1.5 text-xs"
+                className="flex shrink-0 items-center gap-1.5 text-xs active:scale-95"
               >
                 <span
                   className={cn(
-                    "flex size-5 items-center justify-center rounded-full",
-                    item.done ? "bg-primary text-primary-foreground" : "bg-muted-foreground/20 text-transparent",
+                    "flex size-5 items-center justify-center rounded-full transition-all duration-200",
+                    item.done
+                      ? "scale-110 bg-primary text-primary-foreground"
+                      : "scale-100 bg-muted-foreground/20 text-transparent",
                   )}
                 >
                   <Check className="size-3" strokeWidth={3} />
@@ -116,7 +122,7 @@ export function StepExperiences({
               <button
                 type="button"
                 onClick={() => removeItem(item.id)}
-                className="shrink-0 text-muted-foreground transition-colors hover:text-destructive"
+                className="shrink-0 text-muted-foreground transition-all duration-150 hover:text-destructive active:scale-90"
               >
                 <Trash2 className="size-[18px]" />
               </button>
@@ -128,7 +134,7 @@ export function StepExperiences({
       <button
         type="button"
         onClick={() => addItem("")}
-        className="flex w-full items-center justify-center gap-2 rounded-xl bg-muted py-3 text-sm font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
+        className="flex w-full items-center justify-center gap-2 rounded-xl bg-muted py-3 text-sm font-medium text-muted-foreground transition-all duration-150 hover:bg-secondary hover:text-foreground active:scale-[0.98]"
       >
         <Plus className="size-[18px]" />
         Thêm trải nghiệm

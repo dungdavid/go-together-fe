@@ -8,22 +8,24 @@ import { topNavItems } from "@/components/layout/top-nav-items";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { useAuth } from "@/lib/auth-context";
 import { useAuthModal } from "@/lib/auth-modal-context";
+import { useAddJourneyModal } from "@/lib/add-journey-modal-context";
 
 export function TopNav() {
   const pathname = usePathname();
   const { user, isAuthenticated } = useAuth();
   const { openLogin } = useAuthModal();
+  const { open: openAddJourney } = useAddJourneyModal();
   const initials = user ? initialsFor(user.displayName) : null;
 
   return (
     <header className="sticky top-0 z-40 hidden h-16 w-full border-b border-border bg-background/80 backdrop-blur-xl md:flex">
-      <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-4 px-6 lg:px-12">
+      <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-3 px-6 lg:px-12">
         <Link href="/" className="flex shrink-0 items-center gap-3">
           <Compass className="size-[26px] text-primary" />
-          <span className="font-heading text-lg tracking-tight">Nhật Ký Xê Dịch</span>
+          <span className="whitespace-nowrap font-heading text-lg tracking-tight">Nhật Ký Xê Dịch</span>
         </Link>
 
-        <nav className="flex items-center gap-1 rounded-full bg-muted p-1">
+        <nav className="flex min-w-0 shrink items-center gap-1 overflow-x-auto rounded-full bg-muted p-1">
           {topNavItems.map((item) => {
             const isActive = item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
             return (
@@ -31,10 +33,10 @@ export function TopNav() {
                 key={item.href}
                 href={item.href}
                 className={cn(
-                  "rounded-full px-4 py-1.5 text-sm font-medium transition-all",
+                  "shrink-0 whitespace-nowrap rounded-full px-4 py-1.5 text-sm transition-all",
                   isActive
-                    ? "bg-card text-foreground shadow-sm"
-                    : "text-muted-foreground hover:text-foreground",
+                    ? "bg-card font-semibold text-foreground shadow-sm"
+                    : "font-medium text-muted-foreground hover:text-foreground",
                 )}
               >
                 {item.label}
@@ -64,14 +66,16 @@ export function TopNav() {
             <kbd className="rounded bg-card px-1.5 py-0.5 text-[10px]">⌘K</kbd>
           </button>
 
-          <Link
-            href="/add"
+          <button
+            type="button"
+            onClick={openAddJourney}
             aria-label="Thêm chuyến đi"
-            className="flex items-center gap-1.5 rounded-full bg-primary px-4 py-2 text-sm font-medium text-primary-foreground shadow-[0_0_20px_-4px_rgba(255,90,60,0.4)] transition-all hover:brightness-110 active:scale-95"
+            title="Thêm chuyến đi"
+            className="flex items-center gap-1.5 rounded-full bg-primary px-3 py-2 text-sm font-medium text-primary-foreground shadow-[0_0_20px_-4px_rgba(255,90,60,0.4)] transition-all hover:brightness-110 active:scale-95"
           >
             <Plus className="size-[18px]" />
-            <span className="hidden lg:inline">Thêm chuyến đi</span>
-          </Link>
+            <span className="hidden font-[ui-sans-serif,system-ui,sans-serif] lg:inline">Thêm</span>
+          </button>
 
           <ThemeToggle />
 

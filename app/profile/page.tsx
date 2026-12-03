@@ -73,7 +73,10 @@ export default function ProfilePage() {
         </Card>
 
         <Card className="mt-6 p-0">
-          <button className="w-full" onClick={handleSignOut}>
+          <button
+            className="w-full transition-colors hover:bg-destructive/5 active:scale-[0.99]"
+            onClick={handleSignOut}
+          >
             <SettingsRow icon={LogOut} label="Đăng xuất" destructive trailing />
           </button>
         </Card>

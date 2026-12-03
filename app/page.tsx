@@ -18,6 +18,7 @@ import {
   PartyPopper,
   PlaneTakeoff,
   Play,
+  Route,
   Star,
   Sun,
   Ticket,
@@ -26,17 +27,17 @@ import {
 } from "lucide-react";
 import { useState } from "react";
 import { Skeleton } from "@/components/ui/skeleton";
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import JourneyMap from "@/components/dashboard/journey-map-loader";
 import { PerspectiveChip } from "@/components/dashboard/perspective-chip";
 import { BoardingPassModal } from "@/components/boarding-pass/boarding-pass-modal";
 import { LandingPage } from "@/components/landing/landing-page";
 import { useAuth } from "@/lib/auth-context";
-import { usePlace, usePlaces } from "@/lib/api";
+import { usePlace, usePlaceStats, usePlaces } from "@/lib/api";
 import { useLiveWeather, type WeatherCondition } from "@/lib/use-live-weather";
-import type { Perspective } from "@/lib/types";
+import type { MapViewMode, Perspective } from "@/lib/types";
 import { checklistProgress, formatVisitedDate } from "@/lib/format";
 import {
-  coverageSplit,
   foodHighlights,
   foodStats,
   journeyStats,
@@ -49,6 +50,8 @@ import {
 const tileBase =
   "rounded-3xl p-6 bg-card border border-border relative overflow-hidden shadow-sm";
 
+const sansFont = "font-[ui-sans-serif,system-ui,-apple-system,sans-serif]";
+
 const weatherIcons: Record<WeatherCondition, typeof Sun> = {
   sunny: Sun,
   "partly-cloudy": CloudSun,
@@ -59,12 +62,15 @@ const weatherIcons: Record<WeatherCondition, typeof Sun> = {
 const ALL_PERSPECTIVES: Perspective[] = ["shared", "partnerA", "partnerB"];
 
 export default function HomePage() {
-  const { data: places, isLoading } = usePlaces();
+  const { user, token, isAuthenticated, isLoading: authLoading } = useAuth();
+  const { data: places, isLoading } = usePlaces(token);
+  const { data: stats } = usePlaceStats(token);
   const { data: latestTrip } = usePlace("ta-xua");
-  const { user, isAuthenticated, isLoading: authLoading } = useAuth();
   const { status: weatherStatus, weather: liveWeather, retry: retryWeather } = useLiveWeather(isAuthenticated);
   const [isBoardingPassOpen, setIsBoardingPassOpen] = useState(false);
   const [mapFilters, setMapFilters] = useState<Set<Perspective>>(new Set(ALL_PERSPECTIVES));
+  const [mapMode, setMapMode] = useState<MapViewMode>("footprint");
+  const [showRoute, setShowRoute] = useState(false);
 
   function toggleMapFilter(perspective: Perspective) {
     setMapFilters((prev) => {
@@ -81,8 +87,12 @@ export default function HomePage() {
 
   const mapPlaces = (places ?? []).filter((place) => mapFilters.has(place.perspective));
 
-  const coverageTotal = coverageSplit.shared + coverageSplit.partnerA + coverageSplit.partnerB;
-  const coveragePercent = Math.round((journeyStats.provincesVisited / journeyStats.provincesTotal) * 100);
+  // Single source of truth for the counts shown in the map legend, the coverage ring,
+  // and every other "provinces visited" readout on this page: GET /places/stats.
+  const coverageSplit = stats?.perspective ?? { shared: 0, partnerA: 0, partnerB: 0 };
+  const provincesVisited = stats ? stats.region.filter((r) => r.region).length : journeyStats.provincesVisited;
+
+  const coveragePercent = Math.round((provincesVisited / journeyStats.provincesTotal) * 100);
   const circumference = 2 * Math.PI * 42;
   const sharedLen = (coverageSplit.shared / journeyStats.provincesTotal) * circumference;
   const partnerALen = (coverageSplit.partnerA / journeyStats.provincesTotal) * circumference;
@@ -96,7 +106,7 @@ export default function HomePage() {
   return (
     <div className="pb-24 md:pb-10">
       {/* HERO */}
-      <section className="px-4 pt-6 pb-6 md:px-8">
+      {/* <section className="px-4 pt-6 pb-6 md:px-8">
         <div className="flex flex-col gap-3 border-b border-border pb-6 md:flex-row md:items-end md:justify-between">
           <div className="flex flex-col gap-3">
             <div className="inline-flex w-fit items-center gap-2 rounded-full bg-secondary px-3 py-1">
@@ -115,7 +125,7 @@ export default function HomePage() {
               <span className="text-border">/</span>
               <span>{journeyStats.experiencesCount} trải nghiệm</span>
               <span className="text-border">/</span>
-              <span className="font-medium text-foreground">{journeyStats.provincesVisited} tỉnh thành</span>
+              <span className="font-medium text-foreground">{provincesVisited} tỉnh thành</span>
             </div>
           </div>
 
@@ -125,56 +135,113 @@ export default function HomePage() {
             <PerspectiveChip perspective="partnerB" />
           </div>
         </div>
-      </section>
+      </section> */}
 
       {/* BENTO GRID */}
-      <section className="grid grid-cols-12 auto-rows-min gap-4 px-4 pb-10 md:gap-6 md:px-8">
+      <section className="pt-2 grid grid-cols-12 auto-rows-min gap-4 px-4 pb-10 md:gap-6 md:px-8">
         {/* 1. MAP TILE */}
-        <div className={`${tileBase} col-span-12 lg:col-span-8 lg:row-span-2 flex min-h-[460px] flex-col justify-between`}>
-          <div className="relative z-10 flex items-start justify-between gap-4">
+        <div className={`${tileBase} col-span-12 flex h-[calc(100vh-9rem)] flex-col justify-between md:h-[calc(100vh-5.5rem)]`}>
+          <div className="relative z-10 flex flex-wrap items-start justify-between gap-3">
             <div className="flex flex-col gap-1.5">
               <div className="flex items-baseline gap-3">
-                <span className="font-sans text-4xl font-semibold tabular-nums tracking-tight">
-                  {journeyStats.provincesVisited}
+                <span className={`${sansFont} text-4xl font-semibold tabular-nums tracking-tight`}>
+                  {provincesVisited}
                   <span className="text-xl font-medium text-muted-foreground">/{journeyStats.provincesTotal}</span>
                 </span>
-                <span className="inline-flex items-center gap-1 rounded-full bg-primary/10 px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-primary-strong">
+                <span className={`${sansFont} inline-flex items-center gap-1 rounded-full bg-primary/10 px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-primary-strong`}>
                   <TrendingUp className="size-3.5" />+{journeyStats.newThisYear} trong 2026
                 </span>
               </div>
-              <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
+              <p className={`${sansFont} text-xs font-medium uppercase tracking-wider text-muted-foreground`}>
                 Tỉnh thành Việt Nam đã lưu dấu
               </p>
             </div>
 
-            <div className="hidden flex-col gap-1 rounded-2xl bg-secondary/70 p-3 sm:flex">
-              <LegendFilterRow
-                colorClass="bg-entity-shared"
-                label={`Cùng nhau (${coverageSplit.shared})`}
-                checked={mapFilters.has("shared")}
-                onToggle={() => toggleMapFilter("shared")}
-              />
-              <LegendFilterRow
-                colorClass="bg-entity-partner-a"
-                label={`Bạn trai (${coverageSplit.partnerA})`}
-                checked={mapFilters.has("partnerA")}
-                onToggle={() => toggleMapFilter("partnerA")}
-              />
-              <LegendFilterRow
-                colorClass="bg-entity-partner-b"
-                label={`Bạn gái (${coverageSplit.partnerB})`}
-                checked={mapFilters.has("partnerB")}
-                onToggle={() => toggleMapFilter("partnerB")}
-              />
-              <LegendRow colorClass="bg-muted-foreground/40" label={`Chưa đặt chân (${journeyStats.provincesTotal - coverageTotal})`} muted />
+            <div className="flex flex-col items-end gap-2">
+              <div className="flex items-center gap-2">
+                <div className="flex items-center gap-1 rounded-full bg-secondary/70 p-1">
+                  {(
+                    [
+                      ["footprint", "Dấu chân"],
+                      ["compare", "So sánh"],
+                      ["heat", "Nhiệt độ"],
+                    ] as [MapViewMode, string][]
+                  ).map(([value, label]) => (
+                    <button
+                      key={value}
+                      type="button"
+                      onClick={() => setMapMode(value)}
+                      className={`${sansFont} rounded-full px-3 py-1 text-xs font-semibold transition-colors ${
+                        mapMode === value ? "bg-card text-foreground shadow-sm" : "text-muted-foreground hover:text-foreground"
+                      }`}
+                    >
+                      {label}
+                    </button>
+                  ))}
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => setShowRoute((v) => !v)}
+                  className={`${sansFont} flex items-center gap-1.5 rounded-full p-1 px-3 py-1.5 text-xs font-semibold transition-colors ${
+                    showRoute ? "bg-primary text-primary-foreground" : "bg-secondary/70 text-muted-foreground hover:text-foreground"
+                  }`}
+                >
+                  <Route className="size-3.5" />
+                  Tuyến hành trình
+                </button>
+              </div>
+
+              {mapMode === "compare" && (
+                <div className="flex items-center gap-2 rounded-2xl bg-secondary/70 px-3 py-2 text-xs text-muted-foreground">
+                  <span className="size-2 rounded-full bg-entity-partner-a" />
+                  Bạn trai
+                  <span className="mx-1 text-border">↔</span>
+                  Bạn gái
+                  <span className="size-2 rounded-full bg-entity-partner-b" />
+                </div>
+              )}
+
+              {mapMode === "heat" && (
+                <div className="flex items-center gap-2 rounded-2xl bg-secondary/70 px-3 py-2 text-xs text-muted-foreground">
+                  <span>Nhạt</span>
+                  <span className="h-2 w-16 rounded-full bg-gradient-to-r from-primary/15 to-primary" />
+                  <span>Đậm</span>
+                  <span className="ml-1">— số ảnh &amp; câu chuyện mỗi tỉnh</span>
+                </div>
+              )}
+
+              {mapMode === "footprint" && (
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 rounded-2xl bg-secondary/70 px-3 py-2">
+                  <LegendFilterRow
+                    colorClass="bg-entity-shared"
+                    label={`Cùng nhau (${coverageSplit.shared})`}
+                    checked={mapFilters.has("shared")}
+                    onToggle={() => toggleMapFilter("shared")}
+                  />
+                  <LegendFilterRow
+                    colorClass="bg-entity-partner-a"
+                    label={`Bạn trai (${coverageSplit.partnerA})`}
+                    checked={mapFilters.has("partnerA")}
+                    onToggle={() => toggleMapFilter("partnerA")}
+                  />
+                  <LegendFilterRow
+                    colorClass="bg-entity-partner-b"
+                    label={`Bạn gái (${coverageSplit.partnerB})`}
+                    checked={mapFilters.has("partnerB")}
+                    onToggle={() => toggleMapFilter("partnerB")}
+                  />
+                  <LegendRow colorClass="bg-muted-foreground/40" label={`Chưa đặt chân (${journeyStats.provincesTotal - provincesVisited})`} muted />
+                </div>
+              )}
             </div>
           </div>
 
-          <div className="relative z-10 my-3 h-80 w-full overflow-hidden rounded-2xl sm:h-96">
-            <JourneyMap places={mapPlaces} />
+          <div className="relative z-10 my-3 w-full flex-1 overflow-hidden rounded-2xl">
+            <JourneyMap places={mapPlaces} mode={mapMode} showRoute={showRoute} />
           </div>
 
-          <div className="relative z-10 flex w-full flex-col items-center justify-between gap-3 rounded-2xl bg-secondary/70 p-3 sm:flex-row">
+          {/* <div className="relative z-10 flex w-full flex-col items-stretch gap-3 rounded-2xl bg-secondary/70 p-3 sm:flex-row sm:items-center">
             <div className="flex w-full items-center gap-3 sm:w-auto">
               <button
                 type="button"
@@ -184,26 +251,26 @@ export default function HomePage() {
                 <Play className="size-4" />
               </button>
               <div className="flex flex-col">
-                <span className="text-sm font-medium">Hành trình lũy kế</span>
-                <span className="text-xs text-muted-foreground">Mốc hiện tại: Tháng 10/2026</span>
+                <span className={`${sansFont} text-sm font-medium`}>Hành trình lũy kế</span>
+                <span className={`${sansFont} text-xs text-muted-foreground`}>Mốc hiện tại: Tháng 10/2026</span>
               </div>
             </div>
             <div className="flex w-full items-center justify-between gap-3 px-2 sm:w-7/12">
               {["2019", "2021", "2023", "2024", "2025"].map((year) => (
-                <span key={year} className="cursor-pointer text-xs text-muted-foreground hover:text-foreground">
+                <span key={year} className={`${sansFont} cursor-pointer text-xs text-muted-foreground hover:text-foreground`}>
                   {year}
                 </span>
               ))}
-              <div className="flex items-center gap-1.5 rounded-full bg-primary px-2.5 py-1 text-xs font-medium text-primary-foreground">
+              <div className={`${sansFont} flex items-center gap-1.5 rounded-full bg-primary px-2.5 py-1 text-xs font-medium text-primary-foreground`}>
                 <span className="size-1.5 animate-ping rounded-full bg-primary-foreground" />
                 2026
               </div>
             </div>
-          </div>
+          </div> */}
         </div>
 
         {/* 2. COVERAGE RING TILE */}
-        <div className={`${tileBase} col-span-12 sm:col-span-6 lg:col-span-4 flex min-h-[240px] flex-col justify-between`}>
+        {/* <div className={`${tileBase} col-span-12 sm:col-span-6 flex min-h-[240px] flex-col justify-between`}>
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Độ phủ Việt Nam</span>
             <Compass className="size-[18px] text-primary" />
@@ -232,7 +299,7 @@ export default function HomePage() {
             <div className="absolute inset-0 flex flex-col items-center justify-center">
               <span className="font-sans text-3xl font-semibold tabular-nums tracking-tight">{coveragePercent}%</span>
               <span className="mt-1 text-[11px] uppercase tracking-wider text-muted-foreground">
-                {journeyStats.provincesVisited}/{journeyStats.provincesTotal} Tỉnh
+                {provincesVisited}/{journeyStats.provincesTotal} Tỉnh
               </span>
             </div>
           </div>
@@ -241,10 +308,10 @@ export default function HomePage() {
             <LegendRow colorClass="bg-entity-partner-a" label={`Bạn trai: ${coverageSplit.partnerA}`} />
             <LegendRow colorClass="bg-entity-partner-b" label={`Bạn gái: ${coverageSplit.partnerB}`} />
           </div>
-        </div>
+        </div> */}
 
         {/* 3. REGIONS TILE */}
-        <div className={`${tileBase} col-span-12 sm:col-span-6 lg:col-span-4 flex min-h-[240px] flex-col justify-between`}>
+        {/* <div className={`${tileBase} col-span-12 sm:col-span-6 flex min-h-[240px] flex-col justify-between`}>
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Tiến độ 3 miền</span>
             <Compass className="size-[18px] text-entity-partner-a" />
@@ -280,7 +347,7 @@ export default function HomePage() {
               Lên lịch trình Miền Nam <ArrowRight className="size-3.5" />
             </a>
           </div>
-        </div>
+        </div> */}
 
         {/* 4. LATEST TRIP TILE (chỉ hiển thị khi đã đăng nhập) */}
         {isAuthenticated && (
@@ -350,14 +417,23 @@ export default function HomePage() {
             role="region"
             aria-label="Danh sách món ăn đã thử, cuộn ngang"
           >
-            {foodHighlights.map((food) => (
-              <div key={food.id} className="flex shrink-0 flex-col items-center gap-1.5">
-                <div className="size-12 overflow-hidden rounded-full border border-border">
-                  <Image src={food.photoUrl} alt={food.name} width={48} height={48} className="size-full object-cover" />
-                </div>
-                <span className="max-w-[64px] truncate text-center text-[10px] text-muted-foreground">{food.name}</span>
-              </div>
-            ))}
+            <TooltipProvider>
+              {foodHighlights.map((food) => (
+                <Tooltip key={food.id}>
+                  <TooltipTrigger
+                    render={
+                      <div className="flex shrink-0 flex-col items-center gap-1.5">
+                        <div className="size-12 overflow-hidden rounded-full border border-border">
+                          <Image src={food.photoUrl} alt={food.name} width={48} height={48} className="size-full object-cover" />
+                        </div>
+                        <span className="max-w-[64px] truncate text-center text-[10px] text-muted-foreground">{food.name}</span>
+                      </div>
+                    }
+                  />
+                  <TooltipContent>{food.name}</TooltipContent>
+                </Tooltip>
+              ))}
+            </TooltipProvider>
           </div>
           <div className="flex items-center justify-between border-t border-border pt-2 text-xs text-muted-foreground">
             <span>{foodStats.exploreLabel}</span>
@@ -523,7 +599,7 @@ export default function HomePage() {
                 </div>
                 <div className="flex items-baseline justify-between">
                   <div>
-                    <span className="block text-base font-semibold">VN · {journeyStats.provincesVisited} PROVINCES</span>
+                    <span className="block text-base font-semibold">VN · {provincesVisited} PROVINCES</span>
                     <span className="text-[10px] text-muted-foreground">{passportInfo.passengerLabel}</span>
                   </div>
                   <div className="flex size-12 shrink-0 -rotate-12 items-center justify-center rounded-full border border-dashed border-destructive/60 bg-destructive/10 p-1 text-center text-[8px] font-bold leading-none text-destructive">
@@ -577,7 +653,7 @@ export default function HomePage() {
 
 function LegendRow({ colorClass, label, muted }: { colorClass: string; label: string; muted?: boolean }) {
   return (
-    <div className={`flex items-center gap-1.5 text-xs ${muted ? "text-muted-foreground/60" : ""}`}>
+    <div className={`${sansFont} flex items-center gap-1.5 text-xs ${muted ? "text-muted-foreground/60" : ""}`}>
       <span className={`size-2 rounded-full ${colorClass}`} />
       <span>{label}</span>
     </div>
@@ -601,7 +677,7 @@ function LegendFilterRow({
       role="checkbox"
       aria-checked={checked}
       onClick={onToggle}
-      className={`flex items-center gap-1.5 rounded-md px-1 py-0.5 text-xs transition-colors hover:bg-background/60 ${checked ? "" : "text-muted-foreground/50"}`}
+      className={`${sansFont} flex items-center gap-1.5 rounded-md px-1 py-0.5 text-xs transition-colors hover:bg-background/60 ${checked ? "" : "text-muted-foreground/50"}`}
     >
       <span
         className={`flex size-3.5 shrink-0 items-center justify-center rounded-[4px] border ${

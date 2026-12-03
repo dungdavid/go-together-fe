@@ -33,7 +33,7 @@ export function ProvinceCombobox({
       <button
         type="button"
         onClick={() => setOpen((o) => !o)}
-        className="flex w-full items-center justify-between rounded-xl bg-muted px-4 py-2.5 text-left transition-colors hover:bg-secondary"
+        className="flex w-full items-center justify-between rounded-xl bg-muted px-4 py-2.5 text-left transition-all hover:bg-secondary active:scale-[0.98]"
       >
         <div className="flex items-center gap-2.5">
           <Search className="size-[18px] text-muted-foreground" />
@@ -74,7 +74,7 @@ export function ProvinceCombobox({
                         setQuery("");
                       }}
                       className={cn(
-                        "flex w-full items-center justify-between rounded-xl px-3 py-2 text-sm transition-colors",
+                        "flex w-full items-center justify-between rounded-xl px-3 py-2 text-sm transition-all active:scale-[0.98]",
                         isSelected ? "bg-primary/15 font-medium" : "hover:bg-secondary",
                       )}
                     >

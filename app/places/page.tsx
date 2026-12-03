@@ -7,9 +7,11 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { PageHeader } from "@/components/layout/page-header";
 import { PlaceCard } from "@/components/places/place-card";
 import { usePlaces } from "@/lib/api";
+import { useAuth } from "@/lib/auth-context";
 
 export default function PlacesPage() {
-  const { data: places, isLoading } = usePlaces();
+  const { token } = useAuth();
+  const { data: places, isLoading } = usePlaces(token);
 
   return (
     <div className="pb-24 md:pb-10">

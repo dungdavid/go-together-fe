@@ -6,7 +6,7 @@ import { AppShell } from "@/components/layout/app-shell";
 
 const robotoMono = Roboto_Mono({
   variable: "--font-roboto-mono",
-  subsets: ["latin"],
+  subsets: ["latin", "vietnamese"],
   weight: ["400", "500", "600", "700"],
 });
 
@@ -22,7 +22,7 @@ export default function RootLayout({
 }: LayoutProps<"/"> & { modal: React.ReactNode }) {
   return (
     <html
-      lang="en"
+      lang="vi"
       suppressHydrationWarning
       className={`${robotoMono.variable} h-full antialiased`}
     >

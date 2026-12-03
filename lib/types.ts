@@ -20,6 +20,8 @@ export interface Photo {
 
 export type Perspective = "shared" | "partnerA" | "partnerB";
 
+export type MapViewMode = "footprint" | "compare" | "heat";
+
 export interface AuthUser {
   id: string;
   username: string;

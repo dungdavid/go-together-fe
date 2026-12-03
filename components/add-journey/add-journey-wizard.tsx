@@ -9,8 +9,16 @@ import { StepExperiences } from "@/components/add-journey/step-experiences";
 import { StepMemories } from "@/components/add-journey/step-memories";
 import { LivePreviewCard } from "@/components/add-journey/live-preview-card";
 import { SuccessScreen } from "@/components/add-journey/success-screen";
-import { DraftPatch, JourneyDraft, emptyDraft } from "@/components/add-journey/journey-draft";
+import {
+  DraftPatch,
+  JourneyDraft,
+  clearDraftFromStorage,
+  emptyDraft,
+  loadDraftFromStorage,
+  saveDraftToStorage,
+} from "@/components/add-journey/journey-draft";
 import { usePlaces, useCreateJourney } from "@/lib/api";
+import { useAuth } from "@/lib/auth-context";
 import { placeProvince } from "@/lib/province-map";
 import { provinces } from "@/lib/vietnam-provinces";
 import { journeyStats } from "@/lib/dashboard-data";
@@ -18,13 +26,16 @@ import { cn } from "@/lib/utils";
 
 type Step = 1 | 2 | 3;
 
-export function AddJourneyWizard({ isModal }: { isModal: boolean }) {
+export function AddJourneyWizard({ isModal, onClose }: { isModal: boolean; onClose?: () => void }) {
   const router = useRouter();
+  const { token } = useAuth();
   const [step, setStep] = useState<Step>(1);
-  const [draft, setDraft] = useState<JourneyDraft>(emptyDraft);
+  const [restoredDraft] = useState(() => loadDraftFromStorage());
+  const [draft, setDraft] = useState<JourneyDraft>(() => restoredDraft ?? emptyDraft);
+  const [draftBannerDismissed, setDraftBannerDismissed] = useState(false);
   const [previewOpen, setPreviewOpen] = useState(true);
-  const { data: places } = usePlaces();
-  const createJourney = useCreateJourney();
+  const { data: places } = usePlaces(token);
+  const createJourney = useCreateJourney(token);
 
   const visitedNames = useMemo(
     () => new Set((places ?? []).map((p) => placeProvince[p.id]).filter((v): v is string => Boolean(v))),
@@ -42,6 +53,14 @@ export function AddJourneyWizard({ isModal }: { isModal: boolean }) {
   }
 
   function close() {
+    // Guard every way the modal can be dismissed (backdrop click, X button,
+    // "Hủy", "Lưu nháp & Đóng") so an accidental click while the save
+    // request is in flight can't abandon it mid-way.
+    if (createJourney.isPending) return;
+    if (onClose) {
+      onClose();
+      return;
+    }
     if (isModal) router.back();
     else router.push("/");
   }
@@ -52,9 +71,21 @@ export function AddJourneyWizard({ isModal }: { isModal: boolean }) {
     setStep(1);
   }
 
+  function saveDraftAndClose() {
+    saveDraftToStorage(draft);
+    close();
+  }
+
+  function discardRestoredDraft() {
+    clearDraftFromStorage();
+    setDraft(emptyDraft);
+    setDraftBannerDismissed(true);
+  }
+
   async function handleSave() {
     try {
       await createJourney.mutateAsync(draft);
+      clearDraftFromStorage();
     } catch {
       // surfaced via createJourney.isError / createJourney.error below
     }
@@ -94,7 +125,7 @@ export function AddJourneyWizard({ isModal }: { isModal: boolean }) {
       <div className="fixed inset-0 z-50 hidden items-center justify-center bg-background/80 p-4 backdrop-blur-md md:flex lg:p-8" onClick={close}>
         <div
           onClick={(e) => e.stopPropagation()}
-          className="relative flex max-h-[88vh] w-full max-w-[960px] flex-col overflow-hidden rounded-3xl bg-card shadow-2xl"
+          className="relative flex h-[88vh] w-full max-w-[960px] flex-col overflow-hidden rounded-3xl bg-card shadow-2xl"
         >
           <div className="pointer-events-none absolute inset-x-0 top-0 h-44 bg-[radial-gradient(circle_at_50%_0%,rgba(255,90,60,0.16)_0%,rgba(0,0,0,0)_75%)]" />
 
@@ -110,7 +141,8 @@ export function AddJourneyWizard({ isModal }: { isModal: boolean }) {
               <button
                 aria-label="Đóng hộp thoại"
                 onClick={close}
-                className="flex size-9 items-center justify-center rounded-full bg-secondary text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+                disabled={createJourney.isPending}
+                className="flex size-9 items-center justify-center rounded-full bg-secondary text-muted-foreground transition-colors hover:bg-muted hover:text-foreground disabled:cursor-not-allowed disabled:opacity-40"
               >
                 <X className="size-5" />
               </button>
@@ -120,6 +152,20 @@ export function AddJourneyWizard({ isModal }: { isModal: boolean }) {
               <span className="font-mono text-xs tracking-wider text-muted-foreground">Bước {step}/3</span>
             </div>
           </header>
+
+          {restoredDraft && !draftBannerDismissed && (
+            <div className="relative flex shrink-0 items-center justify-between gap-3 border-b border-border bg-primary/10 px-8 py-2 text-xs text-primary-strong">
+              <span>Đã khôi phục nháp đã lưu trước đó (ảnh cần chọn lại).</span>
+              <div className="flex items-center gap-3">
+                <button onClick={discardRestoredDraft} className="font-medium underline-offset-2 hover:underline">
+                  Bỏ nháp này
+                </button>
+                <button onClick={() => setDraftBannerDismissed(true)} aria-label="Đóng thông báo" className="text-primary-strong/70 hover:text-primary-strong">
+                  <X className="size-3.5" />
+                </button>
+              </div>
+            </div>
+          )}
 
           <div className="grid min-h-0 flex-1 grid-cols-12 divide-x divide-border overflow-y-auto">
             <section className="col-span-7 space-y-6 px-8 py-6">{stepContent}</section>
@@ -156,7 +202,11 @@ export function AddJourneyWizard({ isModal }: { isModal: boolean }) {
                 {createJourney.error instanceof Error ? createJourney.error.message : "Có lỗi xảy ra, vui lòng thử lại"}
               </p>
             )}
-            <button className="flex items-center gap-1.5 py-2 text-sm text-muted-foreground transition-colors hover:text-foreground">
+            <button
+              onClick={saveDraftAndClose}
+              disabled={createJourney.isPending}
+              className="flex items-center gap-1.5 py-2 text-sm text-muted-foreground transition-colors hover:text-foreground disabled:cursor-not-allowed disabled:opacity-40"
+            >
               <Save className="size-4" />
               Lưu nháp
             </button>
@@ -168,7 +218,8 @@ export function AddJourneyWizard({ isModal }: { isModal: boolean }) {
               ) : (
                 <button
                   onClick={() => setStep((s) => (s - 1) as Step)}
-                  className="flex items-center gap-1.5 rounded-full bg-muted px-5 py-2.5 text-sm font-medium transition-all hover:bg-muted/70"
+                  disabled={createJourney.isPending}
+                  className="flex items-center gap-1.5 rounded-full bg-muted px-5 py-2.5 text-sm font-medium transition-all hover:bg-muted/70 disabled:cursor-not-allowed disabled:opacity-40"
                 >
                   <ArrowLeft className="size-4" />
                   Quay lại
@@ -180,7 +231,7 @@ export function AddJourneyWizard({ isModal }: { isModal: boolean }) {
                   onClick={() => setStep((s) => (s + 1) as Step)}
                   className="flex items-center gap-2 rounded-full bg-gradient-to-r from-primary to-entity-shared px-6 py-2.5 text-sm font-semibold text-white shadow-[0_0_24px_-4px_rgba(255,90,60,0.4)] transition-all hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-40"
                 >
-                  Tiếp tục sang {step === 1 ? "Trải nghiệm" : "Kỷ niệm"}
+                  Tiếp tục
                   <ArrowRight className="size-4" />
                 </button>
               ) : (
@@ -202,17 +253,30 @@ export function AddJourneyWizard({ isModal }: { isModal: boolean }) {
       <div className="fixed inset-0 z-50 flex items-end bg-background/70 backdrop-blur-md md:hidden" onClick={close}>
         <div
           onClick={(e) => e.stopPropagation()}
-          className="relative flex max-h-[92vh] w-full flex-col overflow-hidden rounded-t-[28px] bg-card shadow-2xl"
+          className="relative flex h-[92vh] w-full flex-col overflow-hidden rounded-t-[28px] bg-card shadow-2xl"
         >
           <div className="flex flex-col items-center gap-3 bg-card/95 pb-2 pt-3 backdrop-blur-lg">
             <span className="h-1 w-10 rounded-full bg-border" />
             <div className="flex w-full items-center justify-between px-5">
               <span className="text-sm font-semibold text-muted-foreground">Bước {step}/3: {stepLabel}</span>
-              <button onClick={close} className="flex size-9 items-center justify-center rounded-full text-muted-foreground hover:bg-muted">
+              <button
+                onClick={close}
+                disabled={createJourney.isPending}
+                className="flex size-9 items-center justify-center rounded-full text-muted-foreground hover:bg-muted disabled:cursor-not-allowed disabled:opacity-40"
+              >
                 <X className="size-5" />
               </button>
             </div>
           </div>
+
+          {restoredDraft && !draftBannerDismissed && (
+            <div className="flex shrink-0 items-center justify-between gap-2 bg-primary/10 px-5 py-2 text-[11px] text-primary-strong">
+              <span>Đã khôi phục nháp trước đó.</span>
+              <button onClick={discardRestoredDraft} className="font-medium underline-offset-2 hover:underline">
+                Bỏ nháp
+              </button>
+            </div>
+          )}
 
           <div className="flex-1 overflow-y-auto px-5 pb-28">
             <div className="flex items-center justify-between pb-2">
@@ -257,7 +321,7 @@ export function AddJourneyWizard({ isModal }: { isModal: boolean }) {
                 onClick={() => setStep((s) => (s + 1) as Step)}
                 className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-primary to-entity-shared text-sm font-semibold text-white shadow-[0_0_20px_-4px_rgba(255,90,60,0.4)] transition-transform active:scale-[0.98] disabled:opacity-40"
               >
-                Tiếp tục sang {step === 1 ? "Trải nghiệm" : "Kỷ niệm"}
+                Tiếp tục
                 <ArrowRight className="size-[18px]" />
               </button>
             ) : (
@@ -272,14 +336,22 @@ export function AddJourneyWizard({ isModal }: { isModal: boolean }) {
             )}
             <div className="flex items-center justify-between pb-2">
               {step > 1 ? (
-                <button onClick={() => setStep((s) => (s - 1) as Step)} className="flex items-center gap-1 text-xs text-muted-foreground">
+                <button
+                  onClick={() => setStep((s) => (s - 1) as Step)}
+                  disabled={createJourney.isPending}
+                  className="flex items-center gap-1 text-xs text-muted-foreground disabled:cursor-not-allowed disabled:opacity-40"
+                >
                   <ArrowLeft className="size-3.5" />
                   Quay lại
                 </button>
               ) : (
                 <span />
               )}
-              <button onClick={close} className="flex items-center gap-1 text-xs text-muted-foreground">
+              <button
+                onClick={saveDraftAndClose}
+                disabled={createJourney.isPending}
+                className="flex items-center gap-1 text-xs text-muted-foreground disabled:cursor-not-allowed disabled:opacity-40"
+              >
                 <Bookmark className="size-3.5" />
                 Lưu nháp &amp; Đóng
               </button>

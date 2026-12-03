@@ -134,9 +134,9 @@ export function StepMemories({
           </div>
           <div className="space-y-0.5">
             <p className="text-sm text-foreground/90">
-              Kéo thả ảnh vào đây hoặc <span className="font-medium text-primary">dán liên kết</span> Google Photos / Imgur
+              Kéo thả ảnh vào đây, hoặc <span className="font-medium text-primary">bấm để chọn</span>
             </p>
-            <p className="text-xs text-muted-foreground">Hỗ trợ JPG, PNG, WebP · Tối đa {MAX_PHOTOS} ảnh · 10MB/ảnh</p>
+            <p className="text-xs text-muted-foreground">Tối đa {MAX_PHOTOS} ảnh · 10MB/ảnh</p>
           </div>
         </div>
 
@@ -181,13 +181,10 @@ export function StepMemories({
       </section>
 
       <section className="space-y-2">
-        <div className="flex items-center justify-between">
-          <label className="flex items-center gap-2 text-sm font-medium" htmlFor="trip-story">
-            <Heart className="size-[18px] text-entity-shared" />
-            Câu chuyện hành trình
-          </label>
-          <span className="text-xs text-muted-foreground">Giọng văn tự do</span>
-        </div>
+        <label className="flex items-center gap-2 text-sm font-medium" htmlFor="trip-story">
+          <Heart className="size-[18px] text-entity-shared" />
+          Câu chuyện hành trình
+        </label>
         <textarea
           id="trip-story"
           rows={4}
@@ -197,8 +194,7 @@ export function StepMemories({
           placeholder="Cảm xúc, thời tiết, hoặc khoảnh khắc bất ngờ nhất..."
           className="w-full resize-none rounded-2xl border border-border bg-muted/50 p-4 text-sm leading-relaxed shadow-inner outline-none transition-colors focus:border-primary focus:ring-1 focus:ring-primary/40"
         />
-        <div className="flex items-center justify-between px-1 text-xs text-muted-foreground">
-          <span className="italic">Gợi ý: Cảm xúc, thời tiết, hoặc khoảnh khắc bất ngờ nhất...</span>
+        <div className="flex justify-end px-1 text-xs text-muted-foreground">
           <span className="font-mono">
             {draft.story.length} / {MAX_STORY} ký tự
           </span>

@@ -49,7 +49,7 @@ export default function PlaceMap({
                 </span>
                 <a
                   href={`/places/${place.id}`}
-                  className="mt-1 text-xs font-medium text-primary underline-offset-2 hover:underline"
+                  className="mt-1 inline-flex w-fit text-xs font-medium text-primary underline-offset-2 transition-transform hover:underline active:scale-95"
                 >
                   Xem chi tiết
                 </a>

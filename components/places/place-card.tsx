@@ -10,16 +10,16 @@ export function PlaceCard({ place }: { place: Place }) {
   const { done, total } = checklistProgress(place);
 
   return (
-    <Link href={`/places/${place.id}`} className="block max-w-sm">
+    <Link href={`/places/${place.id}`} className="group block max-w-sm transition-transform duration-150 active:scale-[0.98]">
       <Card className="overflow-hidden transition-colors hover:border-primary/40 p-0">
-        <div className="relative aspect-[4/3] w-full bg-muted">
+        <div className="relative aspect-[4/3] w-full overflow-hidden bg-muted">
           {place.coverPhotoUrl ? (
             <Image
               src={place.coverPhotoUrl}
               alt={place.name}
               fill
               sizes="(max-width: 768px) 100vw, 384px"
-              className="object-cover"
+              className="object-cover transition-transform duration-500 group-hover:scale-105"
             />
           ) : (
             <div className="flex size-full flex-col items-center justify-center gap-1.5 text-muted-foreground">

@@ -27,19 +27,19 @@ export function Checklist({ items }: { items: ChecklistItem[] }) {
           <button
             type="button"
             onClick={() => toggle(item.id)}
-            className="flex w-full items-center gap-3 rounded-md px-2 py-2.5 text-left text-sm hover:bg-accent transition-colors min-h-[44px]"
+            className="flex w-full items-center gap-3 rounded-md px-2 py-2.5 text-left text-sm hover:bg-accent transition-colors active:scale-[0.99] min-h-[44px]"
           >
             <span
               className={cn(
-                "flex size-5 shrink-0 items-center justify-center rounded-full border",
+                "flex size-5 shrink-0 items-center justify-center rounded-full border transition-all duration-200",
                 item.done
-                  ? "bg-primary border-primary text-primary-foreground"
-                  : "border-muted-foreground/40"
+                  ? "scale-110 bg-primary border-primary text-primary-foreground"
+                  : "scale-100 border-muted-foreground/40"
               )}
             >
               {item.done && <Check className="size-3.5" />}
             </span>
-            <span className={cn(item.done && "text-muted-foreground line-through")}>
+            <span className={cn("transition-colors", item.done && "text-muted-foreground line-through")}>
               {item.label}
             </span>
           </button>

@@ -48,6 +48,41 @@ export const emptyDraft: JourneyDraft = {
   privacy: "private",
 };
 
+const DRAFT_STORAGE_KEY = "gt_journey_draft";
+
+// Photos hold File objects and blob preview URLs, neither of which survive
+// JSON.stringify or a page reload — a saved draft always resumes with an
+// empty photo list, which is why "Lưu nháp" never promises to keep photos.
+type StorableDraft = Omit<JourneyDraft, "photos">;
+
+export function saveDraftToStorage(draft: JourneyDraft): void {
+  if (typeof window === "undefined") return;
+  const storable: StorableDraft = { ...draft };
+  Reflect.deleteProperty(storable, "photos");
+  try {
+    localStorage.setItem(DRAFT_STORAGE_KEY, JSON.stringify(storable));
+  } catch {
+    // Saving a draft is a convenience, not a critical path — ignore quota/availability errors.
+  }
+}
+
+export function loadDraftFromStorage(): JourneyDraft | null {
+  if (typeof window === "undefined") return null;
+  const raw = localStorage.getItem(DRAFT_STORAGE_KEY);
+  if (!raw) return null;
+  try {
+    const stored = JSON.parse(raw) as StorableDraft;
+    return { ...emptyDraft, ...stored, photos: [] };
+  } catch {
+    return null;
+  }
+}
+
+export function clearDraftFromStorage(): void {
+  if (typeof window === "undefined") return;
+  localStorage.removeItem(DRAFT_STORAGE_KEY);
+}
+
 export const suggestionsByProvince: Record<string, string[]> = {
   "Sơn La": ["Săn mây Tà Xùa", "Sống lưng khủng long", "Đồi chè Mộc Châu", "Cá hồi Sa Pa"],
   "Lào Cai (Sa Pa)": ["Trek ruộng bậc thang", "Đón bình minh Fansipan", "Ghé bản người H'Mông", "Thử thắng cố"],

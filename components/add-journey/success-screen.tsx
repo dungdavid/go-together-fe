@@ -103,7 +103,7 @@ export function SuccessScreen({
         <button
           type="button"
           onClick={onAddAnother}
-          className="flex w-full items-center justify-center gap-2 rounded-full bg-secondary px-6 py-3 text-sm font-medium transition-colors hover:bg-secondary/70 sm:w-auto"
+          className="flex w-full items-center justify-center gap-2 rounded-full bg-secondary px-6 py-3 text-sm font-medium transition-all hover:bg-secondary/70 active:scale-95 sm:w-auto"
         >
           <CirclePlus className="size-[18px]" />
           Thêm chuyến khác
@@ -111,7 +111,7 @@ export function SuccessScreen({
         <button
           type="button"
           onClick={onViewMap}
-          className="flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-primary to-entity-shared px-7 py-3 text-sm font-medium text-white shadow-[0_0_25px_-3px_rgba(255,90,60,0.45)] transition-all hover:brightness-110 sm:w-auto"
+          className="flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-primary to-entity-shared px-7 py-3 text-sm font-medium text-white shadow-[0_0_25px_-3px_rgba(255,90,60,0.45)] transition-all hover:brightness-110 active:scale-95 sm:w-auto"
         >
           <Map className="size-[18px]" />
           Xem trên bản đồ

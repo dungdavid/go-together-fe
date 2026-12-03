@@ -48,7 +48,7 @@ export function PerspectivePicker({
             type="button"
             onClick={() => onChange(option.value)}
             className={cn(
-              "relative flex items-center gap-3 rounded-2xl p-3.5 text-left transition-all md:flex-col md:items-center md:justify-center md:gap-2 md:text-center",
+              "relative flex items-center gap-3 rounded-2xl p-3.5 text-left transition-all duration-150 active:scale-[0.97] md:flex-col md:items-center md:justify-center md:gap-2 md:text-center",
               isSelected ? cn(colors.bg, colors.ring) : "bg-secondary hover:bg-secondary/70",
             )}
           >

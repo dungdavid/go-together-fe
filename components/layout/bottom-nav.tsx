@@ -7,11 +7,13 @@ import { cn } from "@/lib/utils";
 import { navItems } from "@/components/layout/nav-items";
 import { useAuth } from "@/lib/auth-context";
 import { useAuthModal } from "@/lib/auth-modal-context";
+import { useAddJourneyModal } from "@/lib/add-journey-modal-context";
 
 export function BottomNav() {
   const pathname = usePathname();
   const { isAuthenticated } = useAuth();
   const { openLogin } = useAuthModal();
+  const { open: openAddJourney } = useAddJourneyModal();
   const [left, right] = [navItems.slice(0, 2), navItems.slice(2)];
 
   return (
@@ -21,13 +23,14 @@ export function BottomNav() {
           <NavLink key={item.href} item={item} pathname={pathname} isAuthenticated={isAuthenticated} onLoginRequired={openLogin} />
         ))}
 
-        <Link
-          href="/add"
+        <button
+          type="button"
+          onClick={openAddJourney}
           aria-label="Add"
           className="absolute left-1/2 -top-5 -translate-x-1/2 flex size-14 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-sm ring-4 ring-background active:scale-95 transition-transform"
         >
           <Plus className="size-6" />
-        </Link>
+        </button>
         <span className="w-14" aria-hidden />
 
         {right.map((item) => (
