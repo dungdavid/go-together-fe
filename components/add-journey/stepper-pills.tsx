@@ -17,9 +17,9 @@ export function StepperPills({ current }: { current: 1 | 2 | 3 }) {
           <div
             key={step}
             className={cn(
-              "flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-sm font-medium transition-all",
+              "flex items-center gap-1.5 rounded-lg border px-3.5 py-1.5 text-sm font-bold transition-all",
               isActive
-                ? "border-white/20 bg-gradient-to-r from-primary to-entity-shared font-semibold tracking-wide text-white shadow-[0_0_16px_-2px_rgba(255,90,60,0.45)]"
+                ? "border-white/20 bg-gradient-to-r from-primary to-entity-shared font-bold tracking-wide text-white shadow-[0_0_16px_-2px_rgba(255,90,60,0.45)]"
                 : isDone
                   ? "border-border bg-secondary/80 text-muted-foreground"
                   : "border-border bg-secondary text-muted-foreground opacity-70",

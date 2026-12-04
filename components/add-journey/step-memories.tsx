@@ -95,8 +95,8 @@ export function StepMemories({
     <div className="flex flex-col gap-6">
       <section className="space-y-3">
         <div className="flex items-center justify-between">
-          <h3 className="text-sm font-medium">Ảnh kỷ niệm</h3>
-          <span className="text-xs uppercase tracking-widest text-muted-foreground">
+          <h3 className="text-sm font-bold">Ảnh kỷ niệm</h3>
+          <span className="text-sm uppercase tracking-widest text-muted-foreground">
             Đã tải {draft.photos.length}/{MAX_PHOTOS} ảnh
           </span>
         </div>
@@ -134,9 +134,9 @@ export function StepMemories({
           </div>
           <div className="space-y-0.5">
             <p className="text-sm text-foreground/90">
-              Kéo thả ảnh vào đây, hoặc <span className="font-medium text-primary">bấm để chọn</span>
+              Kéo thả ảnh vào đây, hoặc <span className="font-bold text-primary">bấm để chọn</span>
             </p>
-            <p className="text-xs text-muted-foreground">Tối đa {MAX_PHOTOS} ảnh · 10MB/ảnh</p>
+            <p className="text-sm text-muted-foreground">Tối đa {MAX_PHOTOS} ảnh · 10MB/ảnh</p>
           </div>
         </div>
 
@@ -153,7 +153,7 @@ export function StepMemories({
                 />
                 <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
                 {photo.isCover ? (
-                  <span className="absolute left-2 top-2 flex items-center gap-1 rounded-full bg-amber-500 px-2 py-0.5 text-[10px] font-bold text-black">
+                  <span className="absolute left-2 top-2 flex items-center gap-1 rounded-md bg-amber-500 px-2 py-0.5 text-sm font-bold text-black">
                     <Star className="size-3" fill="currentColor" />
                     Ảnh bìa
                   </span>
@@ -161,7 +161,7 @@ export function StepMemories({
                   <button
                     type="button"
                     onClick={() => setCover(photo.id)}
-                    className="absolute left-2 top-2 rounded-full bg-black/60 px-2 py-0.5 text-[10px] font-medium text-white opacity-0 transition-opacity group-hover:opacity-100"
+                    className="absolute left-2 top-2 rounded-full bg-black/60 px-2 py-0.5 text-sm font-bold text-white opacity-0 transition-opacity group-hover:opacity-100"
                   >
                     Đặt làm ảnh bìa
                   </button>
@@ -181,7 +181,7 @@ export function StepMemories({
       </section>
 
       <section className="space-y-2">
-        <label className="flex items-center gap-2 text-sm font-medium" htmlFor="trip-story">
+        <label className="flex items-center gap-2 text-sm font-bold" htmlFor="trip-story">
           <Heart className="size-[18px] text-entity-shared" />
           Câu chuyện hành trình
         </label>
@@ -192,9 +192,9 @@ export function StepMemories({
           value={draft.story}
           onChange={(e) => onChange({ story: e.target.value })}
           placeholder="Cảm xúc, thời tiết, hoặc khoảnh khắc bất ngờ nhất..."
-          className="w-full resize-none rounded-2xl border border-border bg-muted/50 p-4 text-sm leading-relaxed shadow-inner outline-none transition-colors focus:border-primary focus:ring-1 focus:ring-primary/40"
+          className="w-full resize-none rounded-2xl bg-muted/50 p-4 text-sm leading-relaxed shadow-inner outline-none transition-all focus:ring-2 focus:ring-primary/40"
         />
-        <div className="flex justify-end px-1 text-xs text-muted-foreground">
+        <div className="flex justify-end px-1 text-sm text-muted-foreground">
           <span className="font-mono">
             {draft.story.length} / {MAX_STORY} ký tự
           </span>
@@ -205,7 +205,7 @@ export function StepMemories({
         <DropdownMenu>
           <DropdownMenuTrigger className="flex w-full flex-col gap-3 rounded-2xl bg-muted/50 p-4 text-left transition-colors hover:bg-muted/70">
             <div className="flex items-center justify-between">
-              <span className="text-sm font-medium text-muted-foreground">Đáng nhớ</span>
+              <span className="text-sm font-bold text-muted-foreground">Đáng nhớ</span>
               <ChevronRight className="size-4 text-muted-foreground" />
             </div>
             <div className="space-y-1">
@@ -214,7 +214,7 @@ export function StepMemories({
                   <Star key={n} className={cn("size-5", n <= draft.memorableRating ? "fill-primary" : "fill-none text-muted-foreground")} />
                 ))}
               </div>
-              <p className="text-xs font-medium text-muted-foreground">{ratingLabel(draft.memorableRating)}</p>
+              <p className="text-sm font-bold text-muted-foreground">{ratingLabel(draft.memorableRating)}</p>
             </div>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="start" className="w-56">
@@ -230,7 +230,7 @@ export function StepMemories({
                   {draft.memorableRating === level.value ? (
                     <Check className="size-4" />
                   ) : (
-                    <span className="text-xs text-muted-foreground">{level.value}★</span>
+                    <span className="text-sm text-muted-foreground">{level.value}★</span>
                   )}
                 </DropdownMenuItem>
               ))}
@@ -241,20 +241,20 @@ export function StepMemories({
         <DropdownMenu>
           <DropdownMenuTrigger className="flex w-full flex-col gap-3 rounded-2xl bg-muted/50 p-4 text-left transition-colors hover:bg-muted/70">
             <div className="flex items-center justify-between">
-              <span className="text-sm font-medium text-muted-foreground">Người xem</span>
+              <span className="text-sm font-bold text-muted-foreground">Người xem</span>
               <ChevronRight className="size-4 text-muted-foreground" />
             </div>
             <div className="space-y-1">
               <span
                 className={cn(
-                  "inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-sm font-medium",
+                  "inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-sm font-bold",
                   draft.privacy === "private" ? "bg-entity-shared/15 text-entity-shared" : "bg-primary/15 text-primary",
                 )}
               >
                 {draft.privacy === "private" ? <Lock className="size-[15px]" /> : <Globe className="size-[15px]" />}
                 {draft.privacy === "private" ? "Chỉ hai đứa" : "Công khai"}
               </span>
-              <p className="text-xs font-medium text-muted-foreground">
+              <p className="text-sm font-bold text-muted-foreground">
                 {draft.privacy === "private" ? "Riêng tư và an toàn" : "Ai có link đều có thể xem"}
               </p>
             </div>
@@ -265,8 +265,8 @@ export function StepMemories({
               <DropdownMenuItem onClick={() => onChange({ privacy: "public" })} className="items-start gap-2.5">
                 <Globe className="mt-0.5 size-[18px] shrink-0 text-muted-foreground" />
                 <div className="space-y-0.5">
-                  <p className="font-medium text-foreground">Mọi người</p>
-                  <p className="text-xs text-muted-foreground">Ai có link đều có thể xem.</p>
+                  <p className="font-bold text-foreground">Mọi người</p>
+                  <p className="text-sm text-muted-foreground">Ai có link đều có thể xem.</p>
                 </div>
               </DropdownMenuItem>
               <DropdownMenuItem
@@ -275,8 +275,8 @@ export function StepMemories({
               >
                 <Lock className="mt-0.5 size-[18px] shrink-0 text-entity-shared" />
                 <div className="flex-1 space-y-0.5">
-                  <p className="font-medium text-foreground">Chỉ hai đứa</p>
-                  <p className="text-xs text-muted-foreground">Chỉ hai người trong kỷ niệm có thể xem.</p>
+                  <p className="font-bold text-foreground">Chỉ hai đứa</p>
+                  <p className="text-sm text-muted-foreground">Chỉ hai người trong kỷ niệm có thể xem.</p>
                 </div>
                 {draft.privacy === "private" && <Check className="mt-0.5 size-4 shrink-0 text-entity-shared" />}
               </DropdownMenuItem>

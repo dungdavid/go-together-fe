@@ -9,7 +9,7 @@ export function LandingHeader() {
   const { openLogin, openRegister } = useAuthModal();
 
   return (
-    <header className="sticky top-0 z-40 flex h-16 w-full items-center justify-between border-b border-border bg-background/80 px-4 backdrop-blur-xl md:px-8">
+    <header className="sticky top-0 z-40 flex h-16 w-full items-center justify-between bg-background/80 px-4 shadow-sm backdrop-blur-xl md:px-8">
       <Link href="/" className="flex items-center gap-2">
         <Compass className="size-6 shrink-0 text-primary" />
         <span className="hidden font-heading text-lg tracking-tight sm:inline">Nhật Ký Xê Dịch</span>
@@ -18,14 +18,14 @@ export function LandingHeader() {
         <button
           type="button"
           onClick={openLogin}
-          className="hidden text-sm font-medium text-muted-foreground hover:text-foreground sm:inline"
+          className="hidden text-sm font-bold text-muted-foreground hover:text-foreground sm:inline"
         >
           Đăng nhập
         </button>
         <button
           type="button"
           onClick={openRegister}
-          className="whitespace-nowrap rounded-full bg-primary-deep px-4 py-2 text-sm font-medium text-white transition-all hover:brightness-110 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring/50"
+          className="whitespace-nowrap rounded-full bg-primary-deep px-4 py-2 text-sm font-bold text-white transition-all hover:brightness-110 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring/50"
         >
           Bắt đầu
         </button>

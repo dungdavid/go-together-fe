@@ -37,7 +37,7 @@ export function ProvinceCombobox({
       >
         <div className="flex items-center gap-2.5">
           <Search className="size-[18px] text-muted-foreground" />
-          <span className={cn("text-sm", value ? "font-medium" : "text-muted-foreground")}>
+          <span className={cn("text-sm", value ? "font-bold" : "text-muted-foreground")}>
             {value ?? "Tìm tỉnh thành..."}
           </span>
         </div>
@@ -45,7 +45,7 @@ export function ProvinceCombobox({
       </button>
 
       {open && (
-        <div className="absolute top-full z-20 mt-1 max-h-64 w-full space-y-1 overflow-y-auto rounded-2xl bg-popover p-2 shadow-lg ring-1 ring-border">
+        <div className="absolute top-full z-20 mt-1 max-h-64 w-full space-y-1 overflow-y-auto rounded-2xl bg-popover p-2 shadow-lg">
           <div className="px-2 pb-1">
             <input
               autoFocus
@@ -58,7 +58,7 @@ export function ProvinceCombobox({
           {(["bac", "trung", "nam"] as const).map((region) =>
             grouped[region].length > 0 ? (
               <div key={region}>
-                <div className="px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+                <div className="px-2.5 py-1 text-sm font-bold uppercase tracking-wider text-muted-foreground">
                   {regionLabels[region]}
                 </div>
                 {grouped[region].map((p) => {
@@ -75,7 +75,7 @@ export function ProvinceCombobox({
                       }}
                       className={cn(
                         "flex w-full items-center justify-between rounded-xl px-3 py-2 text-sm transition-all active:scale-[0.98]",
-                        isSelected ? "bg-primary/15 font-medium" : "hover:bg-secondary",
+                        isSelected ? "bg-primary/15 font-bold" : "hover:bg-secondary",
                       )}
                     >
                       <span className="flex items-center gap-2">
@@ -87,7 +87,7 @@ export function ProvinceCombobox({
                       ) : (
                         <span
                           className={cn(
-                            "rounded-full px-2 py-0.5 text-[10px]",
+                            "rounded-md px-2 py-0.5 text-sm",
                             visited ? "bg-muted text-muted-foreground" : "text-muted-foreground",
                           )}
                         >

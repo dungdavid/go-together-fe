@@ -139,7 +139,7 @@ export const badges: Badge[] = [
   {
     id: "van-dam",
     name: "Vạn Dặm",
-    description: "Hoàn thành 30 tỉnh thành — cột mốc Vạn Dặm.",
+    description: "Hoàn thành 30 tỉnh thành, cột mốc Vạn Dặm.",
     current: 18,
     total: 30,
     earned: false,

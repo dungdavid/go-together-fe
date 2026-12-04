@@ -116,15 +116,15 @@ export function RegisterForm({
           <Sparkles className="size-[22px]" />
         </div>
         <div>
-          <span className="text-xs font-semibold uppercase tracking-wider text-primary">Bắt đầu hành trình</span>
-          <h1 className="mt-0.5 font-heading text-3xl font-bold tracking-tight">Tạo nhật ký mới</h1>
+          <span className="text-sm font-bold uppercase tracking-wider text-primary">Bắt đầu hành trình</span>
+          <h1 className="mt-0.5 font-heading text-2xl font-bold tracking-tight">Tạo nhật ký mới</h1>
           <p className="mt-1 text-sm text-muted-foreground">Chỉ mất 10 giây để lưu giữ mọi khoảnh khắc.</p>
         </div>
       </div>
 
       <form onSubmit={handleSubmit} className="relative z-10 mt-6 flex flex-col gap-4">
         <div className="flex flex-col gap-1.5">
-          <label htmlFor="display-name" className="text-sm font-medium text-foreground">
+          <label htmlFor="display-name" className="text-sm font-bold text-foreground">
             Tên hiển thị <span className="text-primary">*</span>
           </label>
           <div className="relative flex items-center">
@@ -139,11 +139,11 @@ export function RegisterForm({
               className="h-12 w-full rounded-xl bg-muted pl-11 pr-4 text-sm outline-none transition-all focus:shadow-[0_0_14px_rgba(255,90,60,0.25)]"
             />
           </div>
-          <span className="pl-1 text-xs text-muted-foreground">Hiển thị trên trang nhật ký và Boarding Pass</span>
+          <span className="pl-1 text-sm text-muted-foreground">Hiển thị trên trang nhật ký và Boarding Pass</span>
         </div>
 
         <div className="flex flex-col gap-1.5">
-          <label htmlFor="username" className="text-sm font-medium text-foreground">
+          <label htmlFor="username" className="text-sm font-bold text-foreground">
             Tên đăng nhập <span className="text-primary">*</span>
           </label>
           <div className="relative flex items-center">
@@ -160,12 +160,12 @@ export function RegisterForm({
             <UsernameBadge status={usernameStatus} />
           </div>
           {usernameStatus === "invalid" && username.length > 0 && (
-            <span className="pl-1 text-xs text-destructive">
+            <span className="pl-1 text-sm text-destructive">
               Chỉ dùng chữ, số và dấu gạch dưới, tối thiểu 3 ký tự
             </span>
           )}
           {usernameStatus === "taken" && (
-            <span className="flex items-center gap-1 pl-1 text-xs text-destructive">
+            <span className="flex items-center gap-1 pl-1 text-sm text-destructive">
               <AlertCircle className="size-3" />
               Tên đăng nhập đã được sử dụng
             </span>
@@ -173,7 +173,7 @@ export function RegisterForm({
         </div>
 
         <div className="flex flex-col gap-1.5">
-          <label htmlFor="password" className="text-sm font-medium text-foreground">
+          <label htmlFor="password" className="text-sm font-bold text-foreground">
             Mật khẩu <span className="text-primary">*</span>
           </label>
           <div className="relative flex items-center">
@@ -207,10 +207,10 @@ export function RegisterForm({
               />
             ))}
           </div>
-          <div className="flex items-center justify-between px-0.5 text-xs">
+          <div className="flex items-center justify-between px-0.5 text-sm">
             <span
               className={cn(
-                "font-medium",
+                "font-bold",
                 passwordTooShort ? "text-destructive" : password.length === 0 ? "text-muted-foreground" : "text-primary",
               )}
             >
@@ -221,22 +221,22 @@ export function RegisterForm({
         </div>
 
         {error && (
-          <div className="flex items-center gap-2.5 rounded-xl bg-destructive/10 p-3 text-xs text-destructive">
+          <div className="flex items-center gap-2.5 rounded-xl bg-destructive/10 p-3 text-sm text-destructive">
             <AlertCircle className="size-4 shrink-0" />
-            <span className="text-sm font-medium">{error}</span>
+            <span className="text-sm font-bold">{error}</span>
           </div>
         )}
 
         <button
           type="submit"
           disabled={!canSubmit}
-          className="mt-2 flex h-12 w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-primary to-entity-shared text-sm font-semibold text-white shadow-[0_0_24px_-4px_rgba(255,90,60,0.45)] transition-all hover:brightness-110 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50"
+          className="mt-2 flex h-12 w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-primary to-entity-shared text-sm font-bold text-white shadow-[0_0_24px_-4px_rgba(255,90,60,0.45)] transition-all hover:brightness-110 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50"
         >
           {isSubmitting ? <Loader2 className="size-[18px] animate-spin" /> : <Sparkles className="size-[18px]" />}
           <span>{isSubmitting ? "Đang tạo..." : "Tạo tài khoản"}</span>
         </button>
 
-        <p className="px-2 text-center text-xs leading-tight text-muted-foreground">
+        <p className="px-2 text-center text-sm leading-tight text-muted-foreground">
           Người khác có thể xem nhật ký chung, chỉ bạn mới có quyền chỉnh sửa.
         </p>
 
@@ -245,7 +245,7 @@ export function RegisterForm({
           <button
             type="button"
             onClick={onSwitchToLogin}
-            className="ml-1 font-semibold text-primary transition-colors hover:brightness-110"
+            className="ml-1 font-bold text-primary transition-colors hover:brightness-110"
           >
             Đăng nhập
           </button>
@@ -258,7 +258,7 @@ export function RegisterForm({
 function UsernameBadge({ status }: { status: UsernameStatus }) {
   if (status === "checking") {
     return (
-      <div className="absolute right-3 flex items-center gap-1 rounded-full bg-muted px-2 py-0.5 text-xs font-medium text-muted-foreground">
+      <div className="absolute right-3 flex items-center gap-1 rounded-md bg-muted px-2 py-0.5 text-sm font-bold text-muted-foreground">
         <Loader2 className="size-3.5 animate-spin" />
         <span>Đang kiểm tra</span>
       </div>
@@ -266,7 +266,7 @@ function UsernameBadge({ status }: { status: UsernameStatus }) {
   }
   if (status === "available") {
     return (
-      <div className="absolute right-3 flex items-center gap-1 rounded-full bg-emerald-500/10 px-2 py-0.5 text-xs font-medium text-emerald-500">
+      <div className="absolute right-3 flex items-center gap-1 rounded-md bg-emerald-500/10 px-2 py-0.5 text-sm font-bold text-emerald-500">
         <CheckCircle2 className="size-3.5" />
         <span>Có thể dùng</span>
       </div>
@@ -274,7 +274,7 @@ function UsernameBadge({ status }: { status: UsernameStatus }) {
   }
   if (status === "taken" || status === "invalid") {
     return (
-      <div className="absolute right-3 flex items-center gap-1 rounded-full bg-destructive/10 px-2 py-0.5 text-xs font-medium text-destructive">
+      <div className="absolute right-3 flex items-center gap-1 rounded-md bg-destructive/10 px-2 py-0.5 text-sm font-bold text-destructive">
         <XCircle className="size-3.5" />
       </div>
     );

@@ -18,7 +18,7 @@ export default function BadgesPage() {
           return (
             <div
               key={badge.id}
-              className="flex flex-col gap-2.5 rounded-2xl border border-border bg-card p-4 shadow-sm"
+              className="flex flex-col gap-2.5 rounded-2xl bg-card p-4 shadow-sm"
             >
               <div className="flex items-center gap-3">
                 <div
@@ -29,13 +29,13 @@ export default function BadgesPage() {
                   {badge.earned ? <Award className="size-6" /> : <Lock className="size-5" />}
                 </div>
                 <div className="min-w-0">
-                  <p className="truncate text-sm font-semibold">{badge.name}</p>
-                  <p className="text-xs text-muted-foreground">
+                  <p className="truncate text-sm font-bold">{badge.name}</p>
+                  <p className="text-sm text-muted-foreground">
                     {badge.current}/{badge.total} ({percent}%)
                   </p>
                 </div>
               </div>
-              <p className="text-xs text-muted-foreground">{badge.description}</p>
+              <p className="text-sm text-muted-foreground">{badge.description}</p>
               <div className="h-2 w-full overflow-hidden rounded-full bg-muted">
                 <div
                   className={`h-full rounded-full ${badge.earned ? "bg-primary" : "bg-muted-foreground/40"}`}

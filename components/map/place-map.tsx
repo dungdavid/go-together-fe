@@ -43,13 +43,13 @@ export default function PlaceMap({
           <Marker key={place.id} position={[place.lat, place.lng]} icon={perspectiveMarkerIcon(palette[place.perspective])}>
             <Popup>
               <div className="flex flex-col gap-1 min-w-[160px]">
-                <span className="font-semibold text-sm">{place.name}</span>
-                <span className="text-xs text-muted-foreground">
+                <span className="font-bold text-sm">{place.name}</span>
+                <span className="text-sm text-muted-foreground">
                   {formatVisitedDate(place.visitedAt)}
                 </span>
                 <a
                   href={`/places/${place.id}`}
-                  className="mt-1 inline-flex w-fit text-xs font-medium text-primary underline-offset-2 transition-transform hover:underline active:scale-95"
+                  className="mt-1 inline-flex w-fit text-sm font-bold text-primary underline-offset-2 transition-transform hover:underline active:scale-95"
                 >
                   Xem chi tiết
                 </a>
@@ -59,7 +59,7 @@ export default function PlaceMap({
         ))}
       </MapContainer>
 
-      <div className="absolute right-3 top-3 z-[1000] flex flex-col gap-1.5 rounded-2xl bg-card/95 p-3 text-xs shadow-md backdrop-blur-sm">
+      <div className="absolute right-3 top-3 z-[1000] flex flex-col gap-1.5 rounded-2xl bg-card/95 p-3 text-sm shadow-md backdrop-blur-sm">
         {(["shared", "partnerA", "partnerB"] as const).map((perspective) => {
           const { label } = perspectiveConfig(perspective);
           return (

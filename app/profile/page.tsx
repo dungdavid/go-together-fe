@@ -7,7 +7,6 @@ import { ChevronRight, Moon, Bell, UserRound, Info, LogOut } from "lucide-react"
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Card } from "@/components/ui/card";
 import { Switch } from "@/components/ui/switch";
-import { Separator } from "@/components/ui/separator";
 import { PageHeader } from "@/components/layout/page-header";
 import { useAuth } from "@/lib/auth-context";
 import { useAuthModal } from "@/lib/auth-modal-context";
@@ -52,24 +51,21 @@ export default function ProfilePage() {
             </AvatarFallback>
           </Avatar>
           <div>
-            <p className="font-semibold">{user.displayName}</p>
+            <p className="font-bold">{user.displayName}</p>
             <p className="text-sm text-muted-foreground">@{user.username}</p>
           </div>
         </Card>
 
-        <Card className="mt-6 p-0">
-          <SettingsRow icon={Moon} label="Chế độ tối">
+        <Card className="mt-6 gap-0 p-0 *:odd:bg-muted/40">
+          <SettingsRow icon={Moon} label="Chế độ tối" caption="Đổi giao diện sáng/tối cho toàn ứng dụng">
             <Switch
               checked={resolvedTheme === "dark"}
               onCheckedChange={(checked) => setTheme(checked ? "dark" : "light")}
             />
           </SettingsRow>
-          <Separator />
-          <SettingsRow icon={Bell} label="Thông báo" trailing />
-          <Separator />
-          <SettingsRow icon={UserRound} label="Tài khoản" trailing />
-          <Separator />
-          <SettingsRow icon={Info} label="Giới thiệu Nhật Ký Xê Dịch" trailing />
+          <SettingsRow icon={Bell} label="Thông báo" caption="Nhắc nhở chuyến đi mới, bình luận và lượt thích" trailing />
+          <SettingsRow icon={UserRound} label="Tài khoản" caption="Tên hiển thị, mật khẩu và quyền riêng tư" trailing />
+          <SettingsRow icon={Info} label="Giới thiệu Nhật Ký Xê Dịch" caption="Phiên bản ứng dụng và điều khoản sử dụng" trailing />
         </Card>
 
         <Card className="mt-6 p-0">
@@ -88,12 +84,14 @@ export default function ProfilePage() {
 function SettingsRow({
   icon: Icon,
   label,
+  caption,
   trailing,
   destructive,
   children,
 }: {
   icon: React.ElementType;
   label: string;
+  caption?: string;
   trailing?: boolean;
   destructive?: boolean;
   children?: React.ReactNode;
@@ -102,7 +100,10 @@ function SettingsRow({
     <div className="flex items-center justify-between gap-3 px-4 py-3.5 min-h-[52px]">
       <div className="flex items-center gap-3">
         <Icon className={destructive ? "size-4 text-destructive" : "size-4 text-muted-foreground"} />
-        <span className={destructive ? "text-sm text-destructive" : "text-sm"}>{label}</span>
+        <div className="flex flex-col">
+          <span className={destructive ? "text-sm text-destructive" : "text-sm"}>{label}</span>
+          {caption && <span className="text-sm text-muted-foreground">{caption}</span>}
+        </div>
       </div>
       {children ?? (trailing && <ChevronRight className="size-4 text-muted-foreground" />)}
     </div>

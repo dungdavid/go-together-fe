@@ -33,7 +33,7 @@ export function PerspectiveChip({
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-medium",
+        "inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-sm font-bold",
         textClass,
         bgClass,
         className,

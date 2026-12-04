@@ -50,14 +50,14 @@ export function StepExperiences({
   return (
     <div className="flex flex-col gap-5">
       <div>
-        <h3 className="text-lg font-semibold">Những điều đã làm</h3>
+        <h3 className="text-lg font-bold">Những điều đã làm</h3>
         <p className="mt-0.5 text-sm text-muted-foreground">
           Đánh dấu những gì đã trải nghiệm, phần chưa làm sẽ thành mục tiêu lần sau
         </p>
       </div>
 
       <div className="space-y-2">
-        <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+        <span className="text-sm font-bold uppercase tracking-wider text-muted-foreground">
           Gợi ý {draft.province ? `cho ${draft.province}` : "chung"}
         </span>
         <div className="flex items-center gap-2 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
@@ -66,7 +66,7 @@ export function StepExperiences({
               key={s}
               type="button"
               onClick={() => addItem(s)}
-              className="shrink-0 rounded-full bg-secondary px-3 py-1.5 text-xs font-medium text-muted-foreground transition-all duration-150 hover:bg-secondary/70 hover:text-foreground active:scale-95"
+              className="shrink-0 rounded-md bg-secondary px-3 py-1.5 text-sm font-bold text-muted-foreground transition-all duration-150 hover:bg-secondary/70 hover:text-foreground active:scale-95"
             >
               + {s}
             </button>
@@ -88,7 +88,7 @@ export function StepExperiences({
                 type="button"
                 onClick={() => cycleKind(item)}
                 className={cn(
-                  "shrink-0 rounded-full px-2 py-0.5 text-xs font-medium transition-transform active:scale-90",
+                  "shrink-0 rounded-md px-2 py-0.5 text-sm font-bold transition-transform active:scale-90",
                   meta.bgClass,
                   meta.textClass,
                 )}
@@ -100,12 +100,12 @@ export function StepExperiences({
                 value={item.label}
                 onChange={(e) => updateItem(item.id, { label: e.target.value })}
                 placeholder="Tên trải nghiệm..."
-                className="flex-1 bg-transparent text-sm font-medium outline-none"
+                className="flex-1 bg-transparent text-sm font-bold outline-none"
               />
               <button
                 type="button"
                 onClick={() => updateItem(item.id, { done: !item.done })}
-                className="flex shrink-0 items-center gap-1.5 text-xs active:scale-95"
+                className="flex shrink-0 items-center gap-1.5 text-sm active:scale-95"
               >
                 <span
                   className={cn(
@@ -134,7 +134,7 @@ export function StepExperiences({
       <button
         type="button"
         onClick={() => addItem("")}
-        className="flex w-full items-center justify-center gap-2 rounded-xl bg-muted py-3 text-sm font-medium text-muted-foreground transition-all duration-150 hover:bg-secondary hover:text-foreground active:scale-[0.98]"
+        className="flex w-full items-center justify-center gap-2 rounded-xl bg-muted py-3 text-sm font-bold text-muted-foreground transition-all duration-150 hover:bg-secondary hover:text-foreground active:scale-[0.98]"
       >
         <Plus className="size-[18px]" />
         Thêm trải nghiệm
@@ -142,11 +142,11 @@ export function StepExperiences({
 
       {progress.total > 0 && (
         <div className="space-y-1.5 pt-1">
-          <div className="flex items-center justify-between text-xs text-muted-foreground">
+          <div className="flex items-center justify-between text-sm text-muted-foreground">
             <span>
               {progress.done}/{progress.total} đã hoàn thành
             </span>
-            <span className="font-mono font-medium text-primary">{progress.percent}%</span>
+            <span className="font-mono font-bold text-primary">{progress.percent}%</span>
           </div>
           <div className="h-1.5 w-full overflow-hidden rounded-full bg-muted">
             <div

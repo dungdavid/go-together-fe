@@ -52,7 +52,7 @@ export default function PlaceDetailPage({
           <ArrowLeft className="size-4" />
         </Link>
         <div className="absolute inset-x-0 bottom-0 p-4 sm:p-6">
-          <h1 className="font-heading text-2xl font-semibold text-white sm:text-3xl">
+          <h1 className="font-heading text-2xl font-bold text-white sm:text-2xl">
             {place.name}
           </h1>
           <div className="mt-1 flex items-center gap-4 text-sm text-white/85">
@@ -103,7 +103,7 @@ export default function PlaceDetailPage({
 
         {place.photos.length > 0 && (
           <div className="mt-8">
-            <h2 className="mb-3 text-sm font-semibold text-muted-foreground uppercase tracking-wide">
+            <h2 className="mb-3 text-sm font-bold text-muted-foreground uppercase tracking-wide">
               Photos
             </h2>
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">

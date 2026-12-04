@@ -7,13 +7,13 @@ export function FoodList({ items }: { items: FoodItem[] }) {
   }
 
   return (
-    <ul className="flex flex-col divide-y divide-border">
+    <ul className="flex flex-col *:odd:bg-muted/40">
       {items.map((item) => (
-        <li key={item.id} className="flex items-start justify-between gap-3 py-3">
+        <li key={item.id} className="flex items-start justify-between gap-3 px-2 py-3">
           <div>
-            <p className="text-sm font-medium">{item.name}</p>
+            <p className="text-sm font-bold">{item.name}</p>
             {item.notes && (
-              <p className="mt-0.5 text-xs text-muted-foreground">{item.notes}</p>
+              <p className="mt-0.5 text-sm text-muted-foreground">{item.notes}</p>
             )}
           </div>
           {item.rating && (

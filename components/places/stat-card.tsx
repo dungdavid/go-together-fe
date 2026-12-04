@@ -16,8 +16,8 @@ export function StatCard({
         <Icon className="size-5" />
       </div>
       <div className="flex flex-col">
-        <span className="text-xl font-semibold leading-none">{value}</span>
-        <span className="text-xs text-muted-foreground">{label}</span>
+        <span className="text-lg font-bold leading-none">{value}</span>
+        <span className="text-sm text-muted-foreground">{label}</span>
       </div>
     </Card>
   );

@@ -55,13 +55,13 @@ export function LoginForm({
         <Compass className="size-5" />
       </div>
 
-      <div className="mt-4 text-xs font-semibold uppercase tracking-wider text-primary">Chào mừng trở lại</div>
-      <h1 className="mt-1 font-heading text-3xl font-bold tracking-tight">Đăng nhập</h1>
+      <div className="mt-4 text-sm font-bold uppercase tracking-wider text-primary">Chào mừng trở lại</div>
+      <h1 className="mt-1 font-heading text-2xl font-bold tracking-tight">Đăng nhập</h1>
       <p className="mt-1 mb-6 text-sm text-muted-foreground">Tiếp tục viết nhật ký xê dịch của bạn</p>
 
       <form onSubmit={handleSubmit} className="flex flex-col gap-4">
         <div className="flex flex-col">
-          <label htmlFor="username" className="mb-1.5 block text-sm font-medium text-foreground">
+          <label htmlFor="username" className="mb-1.5 block text-sm font-bold text-foreground">
             Tên đăng nhập
           </label>
           <div className="flex h-12 items-center gap-2.5 rounded-xl bg-muted px-3.5 ring-1 ring-inset ring-border transition-all focus-within:shadow-[0_0_12px_rgba(255,90,60,0.25)] focus-within:ring-primary/40">
@@ -80,7 +80,7 @@ export function LoginForm({
         </div>
 
         <div className="flex flex-col">
-          <label htmlFor="password" className="mb-1.5 block text-sm font-medium text-foreground">
+          <label htmlFor="password" className="mb-1.5 block text-sm font-bold text-foreground">
             Mật khẩu
           </label>
           <div className="flex h-12 items-center justify-between gap-2.5 rounded-xl bg-muted px-3.5 ring-1 ring-inset ring-border transition-all focus-within:shadow-[0_0_12px_rgba(255,90,60,0.25)] focus-within:ring-primary/40">
@@ -109,16 +109,16 @@ export function LoginForm({
         </div>
 
         {error && (
-          <div className="flex items-center gap-2.5 rounded-xl bg-destructive/10 p-3 text-xs text-destructive">
+          <div className="flex items-center gap-2.5 rounded-xl bg-destructive/10 p-3 text-sm text-destructive">
             <AlertCircle className="size-4 shrink-0" />
-            <span className="text-sm font-medium">{error}</span>
+            <span className="text-sm font-bold">{error}</span>
           </div>
         )}
 
         <button
           type="submit"
           disabled={isSubmitting}
-          className="mt-2 flex h-12 w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-primary to-entity-shared text-sm font-medium text-white shadow-[0_0_20px_-4px_rgba(255,90,60,0.4)] transition-all hover:brightness-110 active:scale-[0.99] disabled:cursor-wait disabled:opacity-80"
+          className="mt-2 flex h-12 w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-primary to-entity-shared text-sm font-bold text-white shadow-[0_0_20px_-4px_rgba(255,90,60,0.4)] transition-all hover:brightness-110 active:scale-[0.99] disabled:cursor-wait disabled:opacity-80"
         >
           {isSubmitting ? (
             <>
@@ -139,7 +139,7 @@ export function LoginForm({
         <button
           type="button"
           onClick={onSwitchToRegister}
-          className="ml-1 font-medium text-primary hover:underline"
+          className="ml-1 font-bold text-primary hover:underline"
         >
           Tạo tài khoản
         </button>

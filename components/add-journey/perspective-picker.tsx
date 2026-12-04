@@ -62,10 +62,10 @@ export function PerspectivePicker({
               <Icon className="size-5 md:size-5" fill={isSelected ? "currentColor" : "none"} />
             </div>
             <div className="flex flex-col md:items-center">
-              <span className={cn("text-sm font-semibold md:font-medium", isSelected ? colors.text : "text-foreground")}>
+              <span className={cn("text-sm font-bold md:font-bold", isSelected ? colors.text : "text-foreground")}>
                 {option.label}
               </span>
-              <span className="text-xs text-muted-foreground md:hidden">{option.description}</span>
+              <span className="text-sm text-muted-foreground md:hidden">{option.description}</span>
             </div>
             {isSelected && (
               <span

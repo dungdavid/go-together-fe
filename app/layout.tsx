@@ -1,17 +1,17 @@
 import type { Metadata } from "next";
-import { Roboto_Mono } from "next/font/google";
+import { Be_Vietnam_Pro } from "next/font/google";
 import "./globals.css";
 import { Providers } from "@/components/providers";
 import { AppShell } from "@/components/layout/app-shell";
 
-const robotoMono = Roboto_Mono({
-  variable: "--font-roboto-mono",
+const beVietnamPro = Be_Vietnam_Pro({
+  variable: "--font-be-vietnam-pro",
   subsets: ["latin", "vietnamese"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["400", "700"],
 });
 
 export const metadata: Metadata = {
-  title: "Go Together — Travel Journal",
+  title: "Go Together, Travel Journal",
   description:
     "Save the places you've been, track what to do there, and remember what you ate.",
 };
@@ -24,7 +24,7 @@ export default function RootLayout({
     <html
       lang="vi"
       suppressHydrationWarning
-      className={`${robotoMono.variable} h-full antialiased`}
+      className={`${beVietnamPro.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
         <Providers>

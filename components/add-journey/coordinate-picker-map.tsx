@@ -66,7 +66,7 @@ function RecenterButton({ province }: { province: string | null }) {
       data-map-ui
       onClick={recenter}
       disabled={!province}
-      className="absolute bottom-2 right-2 z-[1000] flex items-center gap-1.5 rounded-full bg-card/95 px-2.5 py-1.5 text-[11px] font-medium text-foreground shadow-md backdrop-blur-sm transition-all hover:bg-card active:scale-95 disabled:cursor-not-allowed disabled:opacity-50"
+      className="absolute bottom-2 right-2 z-[1000] flex items-center gap-1.5 rounded-full bg-card/95 px-2.5 py-1.5 text-sm font-bold text-foreground shadow-md backdrop-blur-sm transition-all hover:bg-card active:scale-95 disabled:cursor-not-allowed disabled:opacity-50"
     >
       <Crosshair className="size-3.5" />
       Về {province ?? "tỉnh đã chọn"}
@@ -88,7 +88,7 @@ export default function CoordinatePickerMap({
   const markerRef = useRef<LeafletMarker>(null);
 
   return (
-    <div className="relative h-56 w-full overflow-hidden rounded-2xl border border-border">
+    <div className="relative h-56 w-full overflow-hidden rounded-2xl shadow-sm">
       <MapContainer center={[lat, lng]} zoom={8} scrollWheelZoom className="h-full w-full">
         <TileLayer
           attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>'

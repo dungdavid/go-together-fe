@@ -17,7 +17,7 @@ export function LivePreviewCard({ draft, step }: { draft: JourneyDraft; step: 1 
   })();
 
   return (
-    <div className="group relative overflow-hidden rounded-3xl border border-border bg-card shadow-2xl transition-all duration-300">
+    <div className="group relative overflow-hidden rounded-3xl bg-card shadow-2xl transition-all duration-300">
       <div className="relative h-36 w-full bg-muted sm:h-48">
         {cover ? (
           <Image
@@ -36,16 +36,16 @@ export function LivePreviewCard({ draft, step }: { draft: JourneyDraft; step: 1 
 
         <div className="absolute inset-x-3 top-3 flex items-center justify-between gap-2">
           <div className="flex items-center gap-1.5">
-            <span className={cn("inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold backdrop-blur-md", perspective.bgClass, perspective.textClass)}>
+            <span className={cn("inline-flex items-center gap-1 rounded-md px-2.5 py-1 text-sm font-bold backdrop-blur-md", perspective.bgClass, perspective.textClass)}>
               <Heart className="size-3" fill="currentColor" />
               {perspective.label}
             </span>
             {tripDateLabel && (
-              <span className="rounded-full bg-black/40 px-2 py-1 text-xs font-medium text-white/80 backdrop-blur-md">{tripDateLabel}</span>
+              <span className="rounded-md bg-black/40 px-2 py-1 text-sm font-bold text-white/80 backdrop-blur-md">{tripDateLabel}</span>
             )}
           </div>
           {step === 3 && draft.memorableRating > 0 && (
-            <span className="flex items-center gap-1 rounded-full bg-black/50 px-2 py-0.5 text-xs font-semibold text-white backdrop-blur-md">
+            <span className="flex items-center gap-1 rounded-md bg-black/50 px-2 py-0.5 text-sm font-bold text-white backdrop-blur-md">
               <Star className="size-3" fill="currentColor" />
               {draft.memorableRating.toFixed(1)}
             </span>
@@ -54,7 +54,7 @@ export function LivePreviewCard({ draft, step }: { draft: JourneyDraft; step: 1 
         {step === 3 && cover && draft.province && (
           <div className="absolute bottom-3 left-4 flex items-center gap-1.5 text-white/90">
             <MapPin className="size-[15px] text-primary" />
-            <span className="text-xs font-semibold uppercase tracking-widest">
+            <span className="text-sm font-bold uppercase tracking-widest">
               {draft.province}
               {subRegion ? ` · ${subRegion}` : ""}
             </span>
@@ -63,7 +63,7 @@ export function LivePreviewCard({ draft, step }: { draft: JourneyDraft; step: 1 
       </div>
 
       <div className="space-y-3 p-4">
-        <div className="flex items-center gap-1 text-xs font-semibold uppercase tracking-wider text-primary">
+        <div className="flex items-center gap-1 text-sm font-bold uppercase tracking-wider text-primary">
           <MapPin className="size-3" />
           {draft.province ?? "Chưa chọn tỉnh"}
           {subRegion && <span className="font-normal text-muted-foreground">· {subRegion}</span>}
@@ -72,8 +72,8 @@ export function LivePreviewCard({ draft, step }: { draft: JourneyDraft; step: 1 
 
         {progress.total > 0 && (
           <div className="space-y-1.5">
-            <div className="flex items-center justify-between text-xs">
-              <span className="flex items-center gap-1 font-medium">
+            <div className="flex items-center justify-between text-sm">
+              <span className="flex items-center gap-1 font-bold">
                 <Sparkles className="size-3 text-primary" />
                 {progress.done}/{progress.total} trải nghiệm
               </span>
@@ -90,7 +90,7 @@ export function LivePreviewCard({ draft, step }: { draft: JourneyDraft; step: 1 
             {draft.checklist.map((item) => {
               const meta = checklistKindMeta(item.kind);
               return (
-                <li key={item.id} className={cn("flex items-center justify-between text-xs", !item.done && "text-muted-foreground")}>
+                <li key={item.id} className={cn("flex items-center justify-between text-sm", !item.done && "text-muted-foreground")}>
                   <span className="flex items-center gap-1.5 truncate">
                     {item.done ? (
                       <Check className="size-3 shrink-0 text-primary" />
@@ -99,7 +99,7 @@ export function LivePreviewCard({ draft, step }: { draft: JourneyDraft; step: 1 
                     )}
                     <span className="truncate">{item.label || "(chưa đặt tên)"}</span>
                   </span>
-                  <span className={cn("shrink-0 text-[10px]", meta.textClass)}>{meta.label}</span>
+                  <span className={cn("shrink-0 text-sm", meta.textClass)}>{meta.label}</span>
                 </li>
               );
             })}
@@ -107,7 +107,7 @@ export function LivePreviewCard({ draft, step }: { draft: JourneyDraft; step: 1 
         )}
 
         {step === 3 && draft.story && (
-          <p className="line-clamp-2 rounded-xl border border-border bg-muted/40 p-2.5 text-xs italic text-muted-foreground">
+          <p className="line-clamp-2 rounded-xl bg-muted/40 p-2.5 text-sm italic text-muted-foreground">
             “{draft.story}”
           </p>
         )}
@@ -118,7 +118,7 @@ export function LivePreviewCard({ draft, step }: { draft: JourneyDraft; step: 1 
               <div key={photo.id} className="relative aspect-video overflow-hidden rounded-lg border border-border bg-muted">
                 <Image src={photo.previewUrl} alt="" fill className="object-cover" unoptimized />
                 {i === 2 && draft.photos.length > 3 && (
-                  <div className="absolute inset-0 flex items-center justify-center bg-black/40 text-[10px] font-bold text-white">
+                  <div className="absolute inset-0 flex items-center justify-center bg-black/40 text-sm font-bold text-white">
                     +{draft.photos.length - 3}
                   </div>
                 )}
@@ -128,7 +128,7 @@ export function LivePreviewCard({ draft, step }: { draft: JourneyDraft; step: 1 
         )}
 
         {step === 3 && (
-          <div className="flex items-center justify-between border-t border-border pt-2 text-xs text-muted-foreground">
+          <div className="flex items-center justify-between pt-2 text-sm text-muted-foreground">
             <div className="flex items-center gap-3">
               <span className="flex items-center gap-1">
                 <Heart className="size-3.5 fill-entity-shared text-entity-shared" /> 0

@@ -11,7 +11,7 @@ export function PlaceCard({ place }: { place: Place }) {
 
   return (
     <Link href={`/places/${place.id}`} className="group block max-w-sm transition-transform duration-150 active:scale-[0.98]">
-      <Card className="overflow-hidden transition-colors hover:border-primary/40 p-0">
+      <Card className="overflow-hidden p-0 shadow-sm transition-shadow hover:shadow-md">
         <div className="relative aspect-[4/3] w-full overflow-hidden bg-muted">
           {place.coverPhotoUrl ? (
             <Image
@@ -24,23 +24,23 @@ export function PlaceCard({ place }: { place: Place }) {
           ) : (
             <div className="flex size-full flex-col items-center justify-center gap-1.5 text-muted-foreground">
               <ImageOff className="size-8" />
-              <span className="text-xs">Chưa có ảnh bìa</span>
+              <span className="text-sm">Chưa có ảnh bìa</span>
             </div>
           )}
         </div>
         <div className="flex flex-col gap-2 p-4">
-          <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
+          <div className="flex items-center gap-1.5 text-sm text-muted-foreground">
             <MapPin className="size-3.5" />
             {place.region}
           </div>
-          <h3 className="font-semibold leading-snug">{place.name}</h3>
-          <p className="text-xs text-muted-foreground">
+          <h3 className="font-bold leading-snug">{place.name}</h3>
+          <p className="text-sm text-muted-foreground">
             Đã ghé {formatVisitedDate(place.visitedAt)}
           </p>
           {total > 0 && (
             <div className="flex items-center gap-2 pt-1">
               <Progress value={(done / total) * 100} className="h-1.5" />
-              <span className="text-xs text-muted-foreground shrink-0">
+              <span className="text-sm text-muted-foreground shrink-0">
                 {done}/{total}
               </span>
             </div>

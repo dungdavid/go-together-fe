@@ -21,7 +21,7 @@ export function StepDestination({
   return (
     <div className="flex flex-col gap-6">
       <div className="flex flex-col gap-2">
-        <label className="flex items-center gap-1 text-sm font-medium">
+        <label className="flex items-center gap-1 text-sm font-bold">
           Tỉnh thành <span className="font-bold text-primary">*</span>
         </label>
         <ProvinceCombobox
@@ -32,7 +32,7 @@ export function StepDestination({
       </div>
 
       <div className="flex flex-col gap-1.5">
-        <label className="flex items-center gap-1 text-sm font-medium">
+        <label className="flex items-center gap-1 text-sm font-bold">
           Tên địa điểm &amp; Kỷ niệm <span className="font-bold text-primary">*</span>
         </label>
         <input
@@ -41,78 +41,78 @@ export function StepDestination({
           placeholder="VD: Đà Lạt mộng mơ, Tà Xùa đón gió..."
           className="w-full rounded-xl bg-muted px-4 py-2.5 text-sm outline-none ring-primary/40 transition-colors focus:bg-secondary focus:ring-2"
         />
-        <p className="text-xs text-muted-foreground">Tên sẽ hiển thị trên bản đồ &amp; thẻ hành trình.</p>
+        <p className="text-sm text-muted-foreground">Tên sẽ hiển thị trên bản đồ &amp; thẻ hành trình.</p>
       </div>
 
       <div className="flex flex-col gap-1.5">
-        <label className="text-sm font-medium">Vùng miền</label>
+        <label className="text-sm font-bold">Vùng miền</label>
         <div className="flex items-center justify-between rounded-xl border border-dashed border-border px-3.5 py-2.5">
           <div className="flex items-center gap-2">
             <Sparkles className="size-[18px] text-primary" />
-            <span className="text-sm font-medium text-muted-foreground">
+            <span className="text-sm font-bold text-muted-foreground">
               {draft.province ? `${regionLabelFor(draft.province)}${subRegion ? ` · ${subRegion}` : ""}` : "Chọn tỉnh thành trước"}
             </span>
           </div>
-          <span className="hidden text-xs tracking-tight text-muted-foreground sm:inline">
+          <span className="hidden text-sm tracking-tight text-muted-foreground sm:inline">
             (Tự động nhận diện theo tỉnh)
           </span>
         </div>
       </div>
 
       <div className="flex flex-col gap-2">
-        <label className="flex items-center gap-1 text-sm font-medium">
+        <label className="flex items-center gap-1 text-sm font-bold">
           Ai đã đi? <span className="font-bold text-primary">*</span>
         </label>
         <PerspectivePicker value={draft.perspective} onChange={(perspective) => onChange({ perspective })} />
       </div>
 
       <div className="flex flex-col gap-1.5">
-        <label className="text-sm font-medium">Thời gian chuyến đi</label>
+        <label className="text-sm font-bold">Thời gian chuyến đi</label>
         <div className="grid grid-cols-2 gap-3">
           <div className="flex items-center gap-2.5 rounded-xl bg-muted px-3.5 py-2.5">
             <CalendarDays className="size-[18px] shrink-0 text-muted-foreground" />
             <div className="flex min-w-0 flex-col">
-              <span className="text-[10px] uppercase tracking-wider text-muted-foreground">Khởi hành</span>
+              <span className="text-sm uppercase tracking-wider text-muted-foreground">Khởi hành</span>
               <input
                 type="date"
                 lang="vi"
                 value={draft.startDate}
                 onChange={(e) => onChange({ startDate: e.target.value })}
-                className="w-full bg-transparent text-sm font-medium outline-none"
+                className="w-full bg-transparent text-sm font-bold outline-none"
               />
             </div>
           </div>
           <div className="flex items-center gap-2.5 rounded-xl bg-muted px-3.5 py-2.5">
             <CalendarDays className="size-[18px] shrink-0 text-muted-foreground" />
             <div className="flex min-w-0 flex-col">
-              <span className="text-[10px] uppercase tracking-wider text-muted-foreground">Kết thúc</span>
+              <span className="text-sm uppercase tracking-wider text-muted-foreground">Kết thúc</span>
               <input
                 type="date"
                 lang="vi"
                 value={draft.endDate}
                 onChange={(e) => onChange({ endDate: e.target.value })}
-                className="w-full bg-transparent text-sm font-medium outline-none"
+                className="w-full bg-transparent text-sm font-bold outline-none"
               />
             </div>
           </div>
         </div>
-        <p className="text-xs text-muted-foreground">Dùng để xếp dòng thời gian lũy kế.</p>
+        <p className="text-sm text-muted-foreground">Dùng để xếp dòng thời gian lũy kế.</p>
       </div>
 
       <div className="flex flex-col gap-2">
-        <label className="text-sm font-medium">Định vị toạ độ trên bản đồ</label>
+        <label className="text-sm font-bold">Định vị toạ độ trên bản đồ</label>
         <CoordinatePickerMap
           lat={draft.lat}
           lng={draft.lng}
           province={draft.province}
           onChange={(lat, lng) => onChange({ lat, lng })}
         />
-        <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
+        <div className="flex items-center gap-1.5 text-sm text-muted-foreground">
           <MapPin className="size-3.5 shrink-0" />
           <span className="font-mono">
             {draft.lat.toFixed(4)}, {draft.lng.toFixed(4)}
           </span>
-          <span>— bấm hoặc kéo ghim trên bản đồ để đổi vị trí.</span>
+          <span>· bấm hoặc kéo ghim trên bản đồ để đổi vị trí.</span>
         </div>
       </div>
     </div>

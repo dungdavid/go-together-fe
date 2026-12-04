@@ -175,7 +175,7 @@ function ProvinceSearchBox({ provinces }: { provinces: GeoJSON.FeatureCollection
 
   return (
     <div className="absolute left-1/2 top-3 z-[650] w-[210px] -translate-x-1/2 sm:w-[250px]">
-      <div className="flex items-center gap-1.5 rounded-full border border-border/60 bg-card/95 px-3 py-1.5 shadow-sm backdrop-blur-sm">
+      <div className="flex items-center gap-1.5 rounded-full bg-card/95 px-3 py-1.5 shadow-sm backdrop-blur-sm">
         <Search className="size-3.5 shrink-0 text-muted-foreground" aria-hidden />
         <input
           value={query}
@@ -199,7 +199,7 @@ function ProvinceSearchBox({ provinces }: { provinces: GeoJSON.FeatureCollection
           }}
           placeholder="Tìm tỉnh..."
           aria-label="Tìm nhanh tỉnh thành trên bản đồ"
-          className={`${sansFont} w-full min-w-0 bg-transparent text-xs text-foreground outline-none placeholder:text-muted-foreground`}
+          className={`${sansFont} w-full min-w-0 bg-transparent text-sm text-foreground outline-none placeholder:text-muted-foreground`}
         />
         {query && (
           <button
@@ -218,13 +218,13 @@ function ProvinceSearchBox({ provinces }: { provinces: GeoJSON.FeatureCollection
       </div>
 
       {isOpen && suggestions.length > 0 && (
-        <div className="mt-1 overflow-hidden rounded-xl border border-border/60 bg-card shadow-md">
+        <div className="mt-1 overflow-hidden rounded-xl bg-card shadow-md">
           {suggestions.map(([name, groupFeatures]) => (
             <button
               key={name}
               type="button"
               onClick={() => flyToGroup(name, groupFeatures)}
-              className={`${sansFont} block w-full px-3 py-1.5 text-left text-xs text-foreground hover:bg-secondary`}
+              className={`${sansFont} block w-full px-3 py-1.5 text-left text-sm text-foreground hover:bg-secondary`}
             >
               {name}
             </button>
@@ -283,7 +283,7 @@ function CompareDivider({
     >
       <div className="pointer-events-none absolute h-full w-[2px] bg-white/80 shadow-[0_0_6px_rgba(0,0,0,0.4)]" />
       <div className="pointer-events-none flex size-8 items-center justify-center rounded-full border-2 border-white bg-foreground/80 text-background shadow-md">
-        <span className="font-[ui-sans-serif,system-ui,sans-serif] text-[10px] font-bold">↔</span>
+        <span className="font-[ui-sans-serif,system-ui,sans-serif] text-sm font-bold">↔</span>
       </div>
     </div>
   );
@@ -426,7 +426,7 @@ export default function JourneyMap({ places, className, mode = "footprint", show
     const name = feature.properties?.Name;
     if (!name) return;
     const heat = provinceHeatMap.get(name);
-    const label = heat ? `${name} — ${heat.weight} ảnh & câu chuyện` : name;
+    const label = heat ? `${name}: ${heat.weight} ảnh & câu chuyện` : name;
     layer.bindTooltip(label, { sticky: true, className: sansFont });
   }
 
@@ -522,16 +522,16 @@ export default function JourneyMap({ places, className, mode = "footprint", show
                     </div>
                   )}
                   <div className="flex min-w-0 flex-col gap-1">
-                    <span className="truncate text-sm font-semibold">{place.name}</span>
-                    <span className="truncate text-xs text-muted-foreground">{place.region}</span>
-                    <span className={`inline-flex w-fit items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-semibold text-white ${solidBg}`}>
+                    <span className="truncate text-sm font-bold">{place.name}</span>
+                    <span className="truncate text-sm text-muted-foreground">{place.region}</span>
+                    <span className={`inline-flex w-fit items-center gap-1 rounded-md px-2 py-0.5 text-sm font-bold text-white ${solidBg}`}>
                       <PerspectiveIcon className="size-3" />
                       {label}
                     </span>
                   </div>
                 </div>
 
-                <div className="flex items-center gap-1.5 text-[11px] text-muted-foreground">
+                <div className="flex items-center gap-1.5 text-sm text-muted-foreground">
                   <span>{formatVisitedDate(place.visitedAt)}</span>
                   {progress.total > 0 && (
                     <>
@@ -543,7 +543,7 @@ export default function JourneyMap({ places, className, mode = "footprint", show
 
                 <a
                   href={`/places/${place.id}`}
-                  className="flex w-fit items-center gap-1 self-end rounded-full bg-primary px-2.5 py-1 text-[11px] font-semibold text-primary-foreground transition-all hover:brightness-110 active:scale-95"
+                  className="flex w-fit items-center gap-1 self-end rounded-full bg-primary px-2.5 py-1 text-sm font-bold text-primary-foreground transition-all hover:brightness-110 active:scale-95"
                 >
                   Xem chi tiết <ArrowRight className="size-2.5" />
                 </a>
@@ -561,10 +561,10 @@ export default function JourneyMap({ places, className, mode = "footprint", show
           z-index to compete with them. */}
       {mode === "compare" && (
         <>
-          <div className="pointer-events-none absolute bottom-3 left-3 z-[650] rounded-full bg-entity-partner-a px-2.5 py-1 text-[11px] font-semibold text-white shadow-sm">
+          <div className="pointer-events-none absolute bottom-3 left-3 z-[650] rounded-md bg-entity-partner-a px-2.5 py-1 text-sm font-bold text-white shadow-sm">
             Bạn trai
           </div>
-          <div className="pointer-events-none absolute right-3 top-3 z-[650] rounded-full bg-entity-partner-b px-2.5 py-1 text-[11px] font-semibold text-white shadow-sm">
+          <div className="pointer-events-none absolute right-3 top-3 z-[650] rounded-md bg-entity-partner-b px-2.5 py-1 text-sm font-bold text-white shadow-sm">
             Bạn gái
           </div>
           <CompareDivider wrapperRef={wrapperRef} percent={dividerPercent} onChange={setDividerPercent} />

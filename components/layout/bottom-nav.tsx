@@ -17,7 +17,7 @@ export function BottomNav() {
   const [left, right] = [navItems.slice(0, 2), navItems.slice(2)];
 
   return (
-    <nav className="md:hidden fixed inset-x-0 bottom-0 z-40 border-t border-border bg-card/95 backdrop-blur supports-[backdrop-filter]:bg-card/80">
+    <nav className="md:hidden fixed inset-x-0 bottom-0 z-40 bg-card/95 shadow-[0_-2px_8px_rgba(0,0,0,0.06)] backdrop-blur supports-[backdrop-filter]:bg-card/80">
       <div className="relative mx-auto flex h-16 max-w-md items-center justify-between px-4">
         {left.map((item) => (
           <NavLink key={item.href} item={item} pathname={pathname} isAuthenticated={isAuthenticated} onLoginRequired={openLogin} />
@@ -57,8 +57,8 @@ function NavLink({
   const needsLogin = item.href === "/profile" && !isAuthenticated;
 
   const className = cn(
-    "flex flex-col items-center gap-1 px-3 py-1.5 text-xs font-medium min-w-[48px] min-h-[48px] justify-center",
-    isActive ? "text-primary-strong font-semibold" : "text-muted-foreground",
+    "flex flex-col items-center gap-1 px-3 py-1.5 text-sm font-bold min-w-[48px] min-h-[48px] justify-center",
+    isActive ? "text-primary-strong font-bold" : "text-muted-foreground",
   );
 
   if (needsLogin) {
