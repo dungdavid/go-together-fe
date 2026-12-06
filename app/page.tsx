@@ -33,10 +33,10 @@ import { PerspectiveChip } from "@/components/dashboard/perspective-chip";
 import { BoardingPassModal } from "@/components/boarding-pass/boarding-pass-modal";
 import { LandingPage } from "@/components/landing/landing-page";
 import { useAuth } from "@/lib/auth-context";
-import { usePlace, usePlaceStats, usePlaces } from "@/lib/api";
+import { usePlaceStats, usePlaces } from "@/lib/api";
 import { useLiveWeather, type WeatherCondition } from "@/lib/use-live-weather";
 import type { MapViewMode, Perspective } from "@/lib/types";
-import { checklistProgress, formatVisitedDate } from "@/lib/format";
+import { checklistProgress, formatVisitedDate, monthGroupLabel } from "@/lib/format";
 import {
   foodHighlights,
   foodStats,
@@ -65,7 +65,6 @@ export default function HomePage() {
   const { user, token, isAuthenticated, isLoading: authLoading } = useAuth();
   const { data: places, isLoading } = usePlaces(token);
   const { data: stats } = usePlaceStats(token);
-  const { data: latestTrip } = usePlace("ta-xua");
   const { status: weatherStatus, weather: liveWeather, retry: retryWeather } = useLiveWeather(isAuthenticated);
   const [isBoardingPassOpen, setIsBoardingPassOpen] = useState(false);
   const [mapFilters, setMapFilters] = useState<Set<Perspective>>(new Set(ALL_PERSPECTIVES));
@@ -81,9 +80,11 @@ export default function HomePage() {
     });
   }
 
-  const recentPlaces = places
-    ? [...places].sort((a, b) => ((a.visitedAt ?? "") < (b.visitedAt ?? "") ? 1 : -1)).slice(0, 4)
+  const placesByVisitedAtDesc = places
+    ? [...places].sort((a, b) => ((a.visitedAt ?? "") < (b.visitedAt ?? "") ? 1 : -1))
     : [];
+  const recentPlaces = placesByVisitedAtDesc.slice(0, 4);
+  const latestTrip = placesByVisitedAtDesc[0];
 
   const mapPlaces = (places ?? []).filter((place) => mapFilters.has(place.perspective));
 
@@ -369,7 +370,7 @@ export default function HomePage() {
                 <div className="relative z-10 flex items-center justify-between">
                   <PerspectiveChip perspective={latestTrip.perspective} className="bg-white/15 text-white" />
                   <span className="rounded-md border border-white/10 bg-black/40 px-3 py-1 text-sm uppercase tracking-wider text-white/90">
-                    Tháng 10/2026
+                    {monthGroupLabel(latestTrip.visitedAt)}
                   </span>
                 </div>
 
@@ -395,8 +396,19 @@ export default function HomePage() {
                   </div>
                 </div>
               </>
-            ) : (
+            ) : isLoading ? (
               <Skeleton className="absolute inset-0" />
+            ) : (
+              <div className="flex h-full flex-col items-center justify-center gap-3 rounded-3xl border border-dashed border-border text-center">
+                <MapPin className="size-6 text-muted-foreground" />
+                <p className="text-sm text-muted-foreground">Chưa có chuyến đi nào được ghi lại</p>
+                <Link
+                  href="/add"
+                  className="inline-flex items-center gap-1 rounded-full bg-primary px-4 py-2 text-sm font-bold text-primary-foreground transition-all hover:brightness-110"
+                >
+                  Thêm chuyến đi đầu tiên <ArrowRight className="size-3.5" />
+                </Link>
+              </div>
             )}
           </div>
         )}
@@ -576,9 +588,15 @@ export default function HomePage() {
                             </div>
                           </div>
                           <div className="flex shrink-0 items-center gap-3">
-                            <PerspectiveChip perspective={place.perspective} className="hidden sm:inline-flex" />
-                            <span className="text-sm text-muted-foreground">{progress.done}/{progress.total} điểm</span>
-                            <span className="text-sm text-muted-foreground/70">{formatVisitedDate(place.visitedAt)}</span>
+                            <span className="hidden w-[116px] shrink-0 sm:block">
+                              <PerspectiveChip perspective={place.perspective} className="whitespace-nowrap" />
+                            </span>
+                            <span className="w-16 shrink-0 text-right text-sm tabular-nums text-muted-foreground">
+                              {progress.done}/{progress.total} điểm
+                            </span>
+                            <span className="w-24 shrink-0 text-right text-sm tabular-nums text-muted-foreground/70">
+                              {formatVisitedDate(place.visitedAt)}
+                            </span>
                           </div>
                         </Link>
                       );
@@ -634,7 +652,7 @@ export default function HomePage() {
       </section>
 
       <footer className="flex flex-col items-center justify-between gap-2 px-4 py-6 text-sm text-muted-foreground sm:flex-row md:px-8">
-        <span>Nhật Ký Xê Dịch · Made with ♥ by {journeyStats.title}</span>
+        <span>Go Together · Made with ♥ by {journeyStats.title}</span>
         <span className="flex items-center gap-2">
           <span className="size-2 animate-pulse rounded-full bg-primary" />
           Đồng bộ thời gian thực
