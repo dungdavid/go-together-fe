@@ -17,6 +17,7 @@ import {
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 import { useAuth } from "@/lib/auth-context";
+import { passwordStrength } from "@/lib/password";
 
 type UsernameStatus = "idle" | "checking" | "available" | "taken" | "invalid";
 
@@ -24,17 +25,6 @@ function usernameStatusFor(username: string): UsernameStatus | null {
   if (!username) return null;
   if (username.length < 3 || !/^[a-zA-Z0-9_]+$/.test(username)) return "invalid";
   return null;
-}
-
-function passwordStrength(password: string): { score: 0 | 1 | 2 | 3 | 4; label: string } {
-  if (!password) return { score: 0, label: "Nhập mật khẩu" };
-  let score = 0;
-  if (password.length >= 8) score += 1;
-  if (password.length >= 12) score += 1;
-  if (/[0-9]/.test(password) && /[a-zA-Z]/.test(password)) score += 1;
-  if (/[^a-zA-Z0-9]/.test(password)) score += 1;
-  const labels = ["Quá yếu", "Yếu", "Trung bình", "Khá mạnh", "Mạnh"];
-  return { score: score as 0 | 1 | 2 | 3 | 4, label: labels[score] };
 }
 
 export function RegisterForm({
