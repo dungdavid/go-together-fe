@@ -30,6 +30,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import JourneyMap from "@/components/dashboard/journey-map-loader";
 import { PerspectiveChip } from "@/components/dashboard/perspective-chip";
+import { DishAvatar } from "@/components/dashboard/dish-avatar";
 import { BoardingPassModal } from "@/components/boarding-pass/boarding-pass-modal";
 import { LandingPage } from "@/components/landing/landing-page";
 import { useAuth } from "@/lib/auth-context";
@@ -38,8 +39,6 @@ import { useLiveWeather, type WeatherCondition } from "@/lib/use-live-weather";
 import type { MapViewMode, Perspective } from "@/lib/types";
 import { checklistProgress, formatVisitedDate, monthGroupLabel } from "@/lib/format";
 import {
-  foodHighlights,
-  foodStats,
   journeyStats,
   nextBadge,
   passportInfo,
@@ -85,6 +84,16 @@ export default function HomePage() {
     : [];
   const recentPlaces = placesByVisitedAtDesc.slice(0, 4);
   const latestTrip = placesByVisitedAtDesc[0];
+
+  // Every dish the couple logged, newest trip first, so the tile shows what
+  // they actually ate instead of a fixed highlight reel.
+  const foodItems = placesByVisitedAtDesc.flatMap((place) => place.foodList ?? []);
+  const placesWithFood = placesByVisitedAtDesc.filter((place) => (place.foodList ?? []).length > 0).length;
+  const ratedDishes = foodItems.filter((dish) => typeof dish.rating === "number");
+  const averageRating =
+    ratedDishes.length > 0
+      ? ratedDishes.reduce((sum, dish) => sum + (dish.rating ?? 0), 0) / ratedDishes.length
+      : null;
 
   const mapPlaces = (places ?? []).filter((place) => mapFilters.has(place.perspective));
 
@@ -420,37 +429,57 @@ export default function HomePage() {
             <UtensilsCrossed className="size-[18px] text-muted-foreground" />
           </div>
           <div className="my-1 flex items-baseline gap-2">
-            <span className="font-sans text-2xl font-bold tabular-nums">{foodStats.totalDishes}</span>
+            <span className="font-sans text-2xl font-bold tabular-nums">
+              {isLoading ? "—" : foodItems.length}
+            </span>
             <span className="text-sm text-muted-foreground">món ngon bản địa đặc trưng</span>
           </div>
-          <div
-            className="flex items-center gap-3 overflow-x-auto py-1"
-            tabIndex={0}
-            role="region"
-            aria-label="Danh sách món ăn đã thử, cuộn ngang"
-          >
-            <TooltipProvider>
-              {foodHighlights.map((food) => (
-                <Tooltip key={food.id}>
-                  <TooltipTrigger
-                    render={
-                      <div className="flex shrink-0 flex-col items-center gap-1.5">
-                        <div className="size-12 overflow-hidden rounded-full border border-border">
-                          <Image src={food.photoUrl} alt={food.name} width={48} height={48} className="size-full object-cover" />
-                        </div>
-                        <span className="max-w-[64px] truncate text-center text-sm text-muted-foreground">{food.name}</span>
-                      </div>
-                    }
-                  />
-                  <TooltipContent>{food.name}</TooltipContent>
-                </Tooltip>
+
+          {isLoading ? (
+            <div className="flex items-center gap-3 py-1">
+              {[0, 1, 2, 3, 4].map((i) => (
+                <div key={i} className="flex shrink-0 flex-col items-center gap-1.5">
+                  <Skeleton className="size-12 rounded-full" />
+                  <Skeleton className="h-3 w-12" />
+                </div>
               ))}
-            </TooltipProvider>
-          </div>
-          <div className="flex items-center justify-between rounded-lg bg-muted/50 px-2.5 py-2 text-sm text-muted-foreground">
-            <span>{foodStats.exploreLabel}</span>
-            <span>{foodStats.ratingLabel}</span>
-          </div>
+            </div>
+          ) : foodItems.length > 0 ? (
+            <>
+              <div
+                className="flex items-center gap-3 overflow-x-auto py-1"
+                tabIndex={0}
+                role="region"
+                aria-label="Danh sách món ăn đã thử, cuộn ngang"
+              >
+                <TooltipProvider>
+                  {foodItems.slice(0, 8).map((food) => (
+                    <Tooltip key={food.id}>
+                      <TooltipTrigger
+                        render={
+                          <div className="flex shrink-0 flex-col items-center gap-1.5">
+                            <DishAvatar name={food.name} photoUrl={food.photoUrl} />
+                            <span className="max-w-[64px] truncate text-center text-sm text-muted-foreground">
+                              {food.name}
+                            </span>
+                          </div>
+                        }
+                      />
+                      <TooltipContent>{food.name}</TooltipContent>
+                    </Tooltip>
+                  ))}
+                </TooltipProvider>
+              </div>
+              <div className="flex items-center justify-between rounded-lg bg-muted/50 px-2.5 py-2 text-sm text-muted-foreground">
+                <span>Ghi lại từ {placesWithFood} chuyến đi</span>
+                {averageRating !== null && <span>{averageRating.toFixed(1)}/5 sao</span>}
+              </div>
+            </>
+          ) : (
+            <p className="rounded-lg bg-muted/50 px-2.5 py-3 text-sm text-muted-foreground">
+              Chưa ghi lại món ăn nào. Thêm món khi tạo chuyến đi để lưu lại hương vị của chuyến đó.
+            </p>
+          )}
         </div>
 
         {/* 6. NEXT BADGE TILE (chỉ hiển thị khi đã đăng nhập) */}
