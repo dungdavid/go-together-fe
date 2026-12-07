@@ -16,6 +16,8 @@ interface AuthResult {
   user: AuthUser;
 }
 
+export type ProfilePatch = Partial<Pick<AuthUser, "displayName" | "photoUrl" | "dateOfBirth">>;
+
 interface AuthContextValue {
   user: AuthUser | null;
   token: string | null;
@@ -25,6 +27,8 @@ interface AuthContextValue {
   register: (displayName: string, username: string, password: string) => Promise<void>;
   logout: () => void;
   checkUsername: (username: string) => Promise<boolean>;
+  updateProfile: (patch: ProfilePatch) => Promise<void>;
+  changePassword: (currentPassword: string, newPassword: string) => Promise<void>;
 }
 
 const AuthContext = createContext<AuthContextValue | null>(null);
@@ -111,6 +115,25 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     return result.available;
   }
 
+  async function updateProfile(patch: ProfilePatch) {
+    const updated = await fetchJson<AuthUser>("/auth/me", {
+      method: "PATCH",
+      token,
+      body: JSON.stringify(patch),
+    });
+    setUser(updated);
+    const stored = readStoredAuth();
+    if (stored) localStorage.setItem(STORAGE_KEY, JSON.stringify({ token: stored.token, user: updated }));
+  }
+
+  async function changePassword(currentPassword: string, newPassword: string) {
+    await fetchJson("/auth/change-password", {
+      method: "POST",
+      token,
+      body: JSON.stringify({ currentPassword, newPassword }),
+    });
+  }
+
   const value = useMemo<AuthContextValue>(
     () => ({
       user,
@@ -121,6 +144,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       register,
       logout,
       checkUsername,
+      updateProfile,
+      changePassword,
     }),
     [user, token, isLoading],
   );

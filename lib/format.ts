@@ -11,3 +11,15 @@ export function checklistProgress(place: Place): { done: number; total: number }
   const done = place.checklist.filter((item) => item.done).length;
   return { done, total };
 }
+
+export function monthGroupKey(isoDate?: string): string {
+  if (!isoDate) return "unknown";
+  const d = new Date(isoDate);
+  return `${d.getFullYear()}-${d.getMonth()}`;
+}
+
+export function monthGroupLabel(isoDate?: string): string {
+  if (!isoDate) return "Chưa rõ ngày";
+  const d = new Date(isoDate);
+  return `Tháng ${d.getMonth() + 1}/${d.getFullYear()}`;
+}
