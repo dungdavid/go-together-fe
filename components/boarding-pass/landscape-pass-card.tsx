@@ -3,6 +3,7 @@ import { Compass } from "lucide-react";
 import { BoardingPassData, BoardingPassLayers, BoardingPassTheme } from "@/components/boarding-pass/types";
 import { themeStyles, ThemeStyle } from "@/components/boarding-pass/theme-styles";
 import { VietnamSilhouette } from "@/components/boarding-pass/vietnam-silhouette";
+import { CoverPhotoFrame } from "@/components/boarding-pass/cover-photo-frame";
 
 export const LandscapePassCard = forwardRef<
   HTMLDivElement,
@@ -27,7 +28,7 @@ export const LandscapePassCard = forwardRef<
               <Compass className="size-3.5" />
             </div>
             <span className="font-mono text-[10px] font-semibold uppercase tracking-widest" style={{ color: style.mutedTextColor }}>
-              Nhật Ký Xê Dịch Airlines
+              Go Together Airlines
             </span>
           </div>
           <div className="flex items-center gap-1.5" style={{ color: style.accentColor }}>
@@ -105,8 +106,7 @@ export const LandscapePassCard = forwardRef<
         )}
 
         {layers.coverPhoto && data.coverPhotoUrl && (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={data.coverPhotoUrl} alt="" className="mt-3 h-20 w-full rounded-xl object-cover" crossOrigin="anonymous" />
+          <CoverPhotoFrame src={data.coverPhotoUrl} style={style} className="mt-3 aspect-[16/9]" />
         )}
       </div>
 

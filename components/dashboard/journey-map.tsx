@@ -433,7 +433,7 @@ export default function JourneyMap({ places, className, mode = "footprint", show
   const geoLayerKey = `${zoom}-${resolvedTheme}-${places.length}`;
 
   return (
-    <div ref={wrapperRef} className={`relative ${className ?? "h-full w-full"}`}>
+    <div ref={wrapperRef} className={`relative isolate ${className ?? "h-full w-full"}`}>
       <MapContainer
         center={VN_CENTER}
         zoom={zoom}

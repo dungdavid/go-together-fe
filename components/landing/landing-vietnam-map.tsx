@@ -45,7 +45,7 @@ export default function LandingVietnamMap({ className }: { className?: string })
   return (
     <MapContainer
       bounds={VIETNAM_BOUNDS}
-      className={className ?? "h-full w-full"}
+      className={`isolate ${className ?? "h-full w-full"}`}
       zoomControl={false}
       dragging={false}
       scrollWheelZoom={false}

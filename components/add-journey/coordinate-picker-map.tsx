@@ -88,7 +88,7 @@ export default function CoordinatePickerMap({
   const markerRef = useRef<LeafletMarker>(null);
 
   return (
-    <div className="relative h-56 w-full overflow-hidden rounded-2xl shadow-sm">
+    <div className="relative isolate h-56 w-full overflow-hidden rounded-2xl shadow-sm">
       <MapContainer center={[lat, lng]} zoom={8} scrollWheelZoom className="h-full w-full">
         <TileLayer
           attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>'

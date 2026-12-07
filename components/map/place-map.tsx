@@ -27,7 +27,9 @@ export default function PlaceMap({
   const bounds = places.length > 0 ? L.latLngBounds(places.map((p): [number, number] => [p.lat, p.lng])) : undefined;
 
   return (
-    <div className={className ? `relative ${className}` : "relative h-full w-full"}>
+    // `isolate` keeps Leaflet's internal z-indices (panes 200-700, controls 1000)
+    // inside their own stacking context, so overlays like modals stay on top.
+    <div className={className ? `relative isolate ${className}` : "relative isolate h-full w-full"}>
       <MapContainer
         {...(bounds
           ? { bounds, boundsOptions: { padding: [48, 48] as [number, number] } }
