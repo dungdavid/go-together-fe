@@ -1,9 +1,12 @@
 "use client";
 
+import { ArrowRight, Camera, MapPinned, Play, Ticket } from "lucide-react";
 import { VietnamSilhouette } from "@/components/boarding-pass/vietnam-silhouette";
 import { LandscapePassCard } from "@/components/boarding-pass/landscape-pass-card";
+import { CommunityJourneysSection } from "@/components/landing/community-journeys-section";
+import { LandingFooter } from "@/components/landing/landing-footer";
 import { buildBoardingPassData } from "@/lib/boarding-pass-data";
-import { journeyStats, foodStats, regionProgress } from "@/lib/dashboard-data";
+import { journeyStats, coverageSplit } from "@/lib/dashboard-data";
 import { useAuthModal } from "@/lib/auth-modal-context";
 
 const samplePass = buildBoardingPassData({});
@@ -14,154 +17,137 @@ export function LandingPage() {
   return (
     <div>
       {/* HERO */}
-      <section className="grid grid-cols-1 items-center gap-10 px-4 pt-10 pb-16 md:px-8 lg:grid-cols-[1.1fr_1fr] lg:gap-6 lg:pt-16">
-        <div className="flex max-w-xl flex-col gap-6">
-          <h1 className="font-heading text-2xl leading-[1.15] font-bold tracking-tight sm:text-2xl">
-            Mỗi tỉnh thành hai đứa đi qua, là một trang trong cuốn nhật ký này.
-          </h1>
-          <p className="max-w-md text-base leading-relaxed text-muted-foreground">
-            Ghi lại từng chuyến đi, từng món ăn, từng khoảnh khắc, theo đúng góc nhìn của mỗi người.
-            Vẽ dần tấm bản đồ của riêng hai bạn, tỉnh thành này qua tỉnh thành khác.
-          </p>
-          <div className="flex flex-wrap items-center gap-4 pt-1">
-            <button
-              type="button"
-              onClick={openRegister}
-              className="rounded-full bg-primary-deep px-6 py-3 text-sm font-bold text-white transition-all hover:brightness-110 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring/50"
-            >
-              Bắt đầu ghi lại hành trình
-            </button>
-            <button
-              type="button"
-              onClick={openLogin}
-              className="text-sm font-bold text-muted-foreground hover:text-foreground"
-            >
-              Đã có tài khoản? Đăng nhập
-            </button>
-          </div>
-        </div>
-
-        <div className="relative flex items-center justify-center">
-          <VietnamSilhouette accentColor="#FF5A3C" className="h-[320px] w-auto sm:h-[400px]" />
-          <div className="absolute bottom-0 left-1/2 w-full max-w-[280px] -translate-x-1/2 translate-y-6 rounded-2xl bg-card/90 p-3 text-center shadow-sm backdrop-blur-sm">
-            <p className="text-sm text-muted-foreground">
-              Một cặp đôi đã lưu dấu <span className="font-bold text-foreground">{journeyStats.provincesVisited}/{journeyStats.provincesTotal}</span> tỉnh thành từ năm {journeyStats.sinceYear}
-            </p>
-          </div>
+      <section className="flex flex-col items-center gap-6 px-4 pt-14 pb-10 text-center md:px-8 md:pt-20">
+        <h1 className="max-w-2xl font-heading text-2xl leading-[1.2] font-bold tracking-tight sm:text-3xl">
+          Biến mỗi chuyến đi thành một trang nhật ký của hai người.
+        </h1>
+        <p className="max-w-lg text-base leading-relaxed text-muted-foreground">
+          Đánh dấu bản đồ 63 tỉnh thành, lưu giữ từng khoảnh khắc ẩm thực và xuất tấm Boarding Pass kỷ niệm chỉ
+          trong vài giây.
+        </p>
+        <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
+          <button
+            type="button"
+            onClick={openRegister}
+            className="flex items-center gap-1.5 rounded-full bg-primary-deep px-6 py-3 text-sm font-bold text-white transition-all hover:brightness-110 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring/50"
+          >
+            Tạo nhật ký đầu tiên
+            <ArrowRight className="size-4" />
+          </button>
+          <button
+            type="button"
+            onClick={openLogin}
+            className="flex items-center gap-1.5 rounded-full bg-muted px-6 py-3 text-sm font-bold text-foreground transition-colors hover:bg-muted/70"
+          >
+            <Play className="size-4" />
+            Khám phá chuyến đi mẫu
+          </button>
         </div>
       </section>
 
-      {/* ANNOTATED PRODUCT SPREAD */}
-      <section className="grid grid-cols-1 gap-10 px-4 py-16 md:px-8 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
-        <div className="flex flex-col justify-center gap-8">
-          <h2 className="max-w-sm font-heading text-2xl leading-snug font-bold tracking-tight sm:text-2xl">
-            Một màn hình, đủ để thấy cả hành trình của hai người.
-          </h2>
-          <div className="flex flex-col gap-5 text-sm text-muted-foreground">
-            <p>
-              <span className="font-bold text-foreground">Bản đồ tô màu theo người đi</span>: mỗi tỉnh thành
-              đổi màu theo ai đã đặt chân tới, để hai bạn nhìn ra ngay phần nào đã đi cùng nhau, phần nào mỗi
-              người tự khám phá.
-            </p>
-            <p>
-              <span className="font-bold text-foreground">Tiến độ theo 3 miền</span>: theo dõi hành trình
-              Bắc – Trung – Nam, biết còn thiếu vùng nào để lên kế hoạch chuyến tiếp theo.
-            </p>
-            <p>
-              <span className="font-bold text-foreground">Món ngon đã thử</span>: {foodStats.totalDishes} món
-              ăn địa phương đã được ghi lại, kèm ảnh và đánh giá của riêng hai bạn.
-            </p>
-          </div>
-        </div>
-
-        <div className="flex flex-col gap-3 rounded-3xl bg-card p-5 shadow-sm">
-          <div className="flex items-center justify-between text-sm text-muted-foreground">
-            <span>Tiến độ theo miền</span>
-          </div>
-          {regionProgress.map((region) => (
-            <div key={region.name} className="flex flex-col gap-1.5">
-              <div className="flex items-center justify-between text-sm">
-                <span>{region.name}</span>
-                <span className="font-sans font-bold tabular-nums text-muted-foreground">
-                  {region.visited}/{region.total}
-                </span>
-              </div>
-              <div className="h-2 w-full overflow-hidden rounded-full bg-secondary">
-                <div
-                  className="h-full rounded-full bg-primary"
-                  style={{ width: `${Math.round((region.visited / region.total) * 100)}%` }}
-                />
-              </div>
+      {/* MAP + BOARDING PASS PREVIEW */}
+      <section id="boarding-pass" className="grid grid-cols-1 gap-4 px-4 pb-16 md:grid-cols-2 md:px-8">
+        <div className="flex flex-col gap-5 rounded-3xl bg-foreground p-5 text-background sm:p-6">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="flex items-center gap-1.5 text-sm font-bold">
+              <MapPinned className="size-3.5 text-primary" />
+              Bản đồ 63 tỉnh thành
+            </span>
+            <div className="flex flex-wrap items-center gap-1.5">
+              <LegendPill colorClass="bg-entity-shared" label={`Cùng nhau (${coverageSplit.shared})`} />
+              <LegendPill colorClass="bg-entity-partner-a" label={`Bạn trai (${coverageSplit.partnerA})`} />
+              <LegendPill colorClass="bg-entity-partner-b" label={`Bạn gái (${coverageSplit.partnerB})`} />
             </div>
-          ))}
-        </div>
-      </section>
-
-      {/* THREE PERSPECTIVES */}
-      <section className="bg-secondary/40 px-4 py-16 md:px-8">
-        <h2 className="mb-10 max-w-md font-heading text-2xl leading-snug font-bold tracking-tight sm:text-2xl">
-          Mỗi người một góc nhìn, cùng chung một hành trình.
-        </h2>
-        <div className="grid grid-cols-1 gap-8 sm:grid-cols-3">
-          <PerspectiveStat colorClass="text-entity-shared" count={8} label="Cùng nhau" description="Những chuyến đi cả hai cùng xách vali lên đường." />
-          <PerspectiveStat colorClass="text-entity-partner-a" count={11} label="Bạn trai" description="Những nơi anh đã đi, kể lại cho người thương nghe." />
-          <PerspectiveStat colorClass="text-entity-partner-b" count={4} label="Bạn gái" description="Những nơi em đã đi, lưu lại để lần sau rủ nhau quay lại." />
-        </div>
-      </section>
-
-      {/* BOARDING PASS SHOWCASE */}
-      <section className="px-4 py-16 md:px-8">
-        <div className="mx-auto flex max-w-3xl flex-col items-center gap-8 text-center">
-          <h2 className="font-heading text-2xl leading-snug font-bold tracking-tight sm:text-2xl">
-            Mỗi chuyến đi, một tấm vé kỷ niệm.
-          </h2>
-          <p className="max-w-md text-sm text-muted-foreground">
-            Xuất hành trình của hai bạn thành một tấm Boarding Pass, để lưu lại, in ra, hoặc chia sẻ lên
-            Instagram Story.
-          </p>
-          <div className="w-full max-w-xl">
-            <LandscapePassCard
-              data={samplePass}
-              theme="noir"
-              layers={{ footprintMap: true, regionStats: true, featuredBadge: false, coverPhoto: false }}
-            />
           </div>
+          <div className="flex items-center justify-center py-2">
+            <VietnamSilhouette accentColor="#FF5A3C" className="h-44 w-auto sm:h-52" />
+          </div>
+          <span className="text-sm text-background/70">
+            {journeyStats.provincesVisited}/{journeyStats.provincesTotal} tỉnh thành ·{" "}
+            {journeyStats.totalDistanceKm.toLocaleString("vi-VN")} km
+          </span>
         </div>
+
+        <LandscapePassCard
+          data={samplePass}
+          theme="noir"
+          layers={{ footprintMap: true, regionStats: true, featuredBadge: false, coverPhoto: false }}
+        />
+      </section>
+
+      {/* FEATURES */}
+      <section id="tinh-nang" className="grid grid-cols-1 gap-4 px-4 pb-16 sm:grid-cols-3 md:px-8">
+        <FeatureCard
+          icon={MapPinned}
+          title="Đánh dấu 63 tỉnh thành"
+          description="Bản đồ riêng tư theo góc nhìn Cùng nhau / Bạn trai / Bạn gái."
+        />
+        <FeatureCard
+          icon={Camera}
+          title="Lưu ẩm thực & khoảnh khắc"
+          description="Ghi chú món ngon, địa điểm, và album ảnh Polaroid."
+        />
+        <FeatureCard
+          icon={Ticket}
+          title="Xuất Boarding Pass & Story"
+          description="Chia sẻ kỷ niệm đẹp mắt chỉ với 1 chạm."
+        />
+      </section>
+
+      {/* COMMUNITY JOURNEYS */}
+      <section id="kham-pha">
+        <CommunityJourneysSection />
       </section>
 
       {/* FINAL CTA */}
-      <section className="bg-foreground px-4 py-20 text-center text-background md:px-8">
+      <section className="mx-4 mb-16 rounded-3xl bg-foreground px-4 py-16 text-center text-background md:mx-8 md:px-8">
         <h2 className="mx-auto max-w-lg font-heading text-2xl leading-snug font-bold tracking-tight sm:text-2xl">
-          Hành trình của hai bạn xứng đáng được ghi lại.
+          Sẵn sàng lưu giữ hành trình của riêng bạn?
         </h2>
+        <p className="mx-auto mt-3 max-w-md text-sm text-background/70">
+          Bắt đầu cuốn nhật ký đầu tiên ngay hôm nay. Miễn phí, riêng tư và luôn đồng hành cùng hai bạn.
+        </p>
         <button
           type="button"
           onClick={openRegister}
           className="mt-8 inline-block rounded-full bg-primary-deep px-7 py-3.5 text-sm font-bold text-white transition-all hover:brightness-110 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-background/50"
         >
-          Tạo nhật ký miễn phí
+          Tạo tài khoản miễn phí
         </button>
       </section>
+
+      <LandingFooter />
     </div>
   );
 }
 
-function PerspectiveStat({
-  colorClass,
-  count,
-  label,
+function LegendPill({ colorClass, label }: { colorClass: string; label: string }) {
+  return (
+    <span className="flex items-center gap-1.5 rounded-full bg-background/10 px-2.5 py-1 text-sm font-bold">
+      <span className={`size-1.5 rounded-full ${colorClass}`} />
+      {label}
+    </span>
+  );
+}
+
+function FeatureCard({
+  icon: Icon,
+  title,
   description,
 }: {
-  colorClass: string;
-  count: number;
-  label: string;
+  icon: React.ElementType;
+  title: string;
   description: string;
 }) {
   return (
-    <div className="flex flex-col gap-2 pt-4 first:pt-0 sm:pt-0 sm:pl-6 sm:first:pl-0">
-      <span className={`font-sans text-2xl font-bold tabular-nums ${colorClass}`}>{count}</span>
-      <span className="text-sm font-bold text-foreground">{label}</span>
-      <p className="text-sm text-muted-foreground">{description}</p>
+    <div className="flex items-start gap-3 rounded-2xl bg-card p-4 shadow-sm">
+      <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
+        <Icon className="size-5" />
+      </div>
+      <div className="flex flex-col gap-0.5">
+        <span className="text-sm font-bold">{title}</span>
+        <p className="text-sm text-muted-foreground">{description}</p>
+      </div>
     </div>
   );
 }

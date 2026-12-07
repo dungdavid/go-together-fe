@@ -5,7 +5,9 @@ import { DraftPatch, JourneyDraft } from "@/components/add-journey/journey-draft
 import { ProvinceCombobox } from "@/components/add-journey/province-combobox";
 import { PerspectivePicker } from "@/components/add-journey/perspective-picker";
 import CoordinatePickerMap from "@/components/add-journey/coordinate-picker-map-loader";
+import { DatePicker } from "@/components/ui/date-picker";
 import { provinceSubRegion, provinces, regionLabels } from "@/lib/vietnam-provinces";
+import { cn } from "@/lib/utils";
 
 export function StepDestination({
   draft,
@@ -69,32 +71,33 @@ export function StepDestination({
       <div className="flex flex-col gap-1.5">
         <label className="text-sm font-bold">Thời gian chuyến đi</label>
         <div className="grid grid-cols-2 gap-3">
-          <div className="flex items-center gap-2.5 rounded-xl bg-muted px-3.5 py-2.5">
-            <CalendarDays className="size-[18px] shrink-0 text-muted-foreground" />
-            <div className="flex min-w-0 flex-col">
-              <span className="text-sm uppercase tracking-wider text-muted-foreground">Khởi hành</span>
-              <input
-                type="date"
-                lang="vi"
-                value={draft.startDate}
-                onChange={(e) => onChange({ startDate: e.target.value })}
-                className="w-full bg-transparent text-sm font-bold outline-none"
-              />
-            </div>
-          </div>
-          <div className="flex items-center gap-2.5 rounded-xl bg-muted px-3.5 py-2.5">
-            <CalendarDays className="size-[18px] shrink-0 text-muted-foreground" />
-            <div className="flex min-w-0 flex-col">
-              <span className="text-sm uppercase tracking-wider text-muted-foreground">Kết thúc</span>
-              <input
-                type="date"
-                lang="vi"
-                value={draft.endDate}
-                onChange={(e) => onChange({ endDate: e.target.value })}
-                className="w-full bg-transparent text-sm font-bold outline-none"
-              />
-            </div>
-          </div>
+          <DatePicker
+            value={draft.startDate}
+            onChange={(startDate) => onChange({ startDate })}
+            trigger={({ label }) => (
+              <button type="button" className="flex w-full items-center gap-2.5 rounded-xl bg-muted px-3.5 py-2.5 text-left transition-colors hover:bg-secondary active:scale-[0.98]">
+                <CalendarDays className="size-[18px] shrink-0 text-muted-foreground" />
+                <span className="flex min-w-0 flex-col">
+                  <span className="text-sm uppercase tracking-wider text-muted-foreground">Khởi hành</span>
+                  <span className={cn("truncate text-sm font-bold", !label && "text-muted-foreground")}>{label || "Chọn ngày"}</span>
+                </span>
+              </button>
+            )}
+          />
+          <DatePicker
+            value={draft.endDate}
+            onChange={(endDate) => onChange({ endDate })}
+            align="end"
+            trigger={({ label }) => (
+              <button type="button" className="flex w-full items-center gap-2.5 rounded-xl bg-muted px-3.5 py-2.5 text-left transition-colors hover:bg-secondary active:scale-[0.98]">
+                <CalendarDays className="size-[18px] shrink-0 text-muted-foreground" />
+                <span className="flex min-w-0 flex-col">
+                  <span className="text-sm uppercase tracking-wider text-muted-foreground">Kết thúc</span>
+                  <span className={cn("truncate text-sm font-bold", !label && "text-muted-foreground")}>{label || "Chọn ngày"}</span>
+                </span>
+              </button>
+            )}
+          />
         </div>
         <p className="text-sm text-muted-foreground">Dùng để xếp dòng thời gian lũy kế.</p>
       </div>

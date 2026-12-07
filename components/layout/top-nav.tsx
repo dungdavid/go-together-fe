@@ -22,7 +22,7 @@ export function TopNav() {
       <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-3 px-6 lg:px-12">
         <Link href="/" className="flex shrink-0 items-center gap-3">
           <Compass className="size-[26px] text-primary" />
-          <span className="whitespace-nowrap font-heading text-lg tracking-tight">Nhật Ký Xê Dịch</span>
+          <span className="whitespace-nowrap font-heading text-lg tracking-tight">Go Together</span>
         </Link>
 
         <nav className="flex min-w-0 shrink items-center gap-1 overflow-x-auto rounded-lg bg-muted p-1">

@@ -17,7 +17,7 @@ import {
   loadDraftFromStorage,
   saveDraftToStorage,
 } from "@/components/add-journey/journey-draft";
-import { usePlaces, useCreateJourney } from "@/lib/api";
+import { usePlaces, useCreateJourney, writeErrorMessage } from "@/lib/api";
 import { useAuth } from "@/lib/auth-context";
 import { placeProvince } from "@/lib/province-map";
 import { provinces } from "@/lib/vietnam-provinces";
@@ -199,7 +199,7 @@ export function AddJourneyWizard({ isModal, onClose }: { isModal: boolean; onClo
           <footer className="relative flex shrink-0 items-center justify-between bg-secondary/40 px-8 py-4">
             {createJourney.isError && (
               <p className="absolute -top-8 left-8 text-sm font-bold text-destructive">
-                {createJourney.error instanceof Error ? createJourney.error.message : "Có lỗi xảy ra, vui lòng thử lại"}
+                {writeErrorMessage(createJourney.error)}
               </p>
             )}
             <button
@@ -312,7 +312,7 @@ export function AddJourneyWizard({ isModal, onClose }: { isModal: boolean; onClo
           <div className="sticky bottom-0 z-10 flex flex-col gap-2 bg-card/95 px-5 pb-safe pt-3 shadow-[0_-2px_8px_rgba(0,0,0,0.08)] backdrop-blur-lg">
             {createJourney.isError && (
               <p className="text-center text-sm font-bold text-destructive">
-                {createJourney.error instanceof Error ? createJourney.error.message : "Có lỗi xảy ra, vui lòng thử lại"}
+                {writeErrorMessage(createJourney.error)}
               </p>
             )}
             {step < 3 ? (

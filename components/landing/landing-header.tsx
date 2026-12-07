@@ -12,8 +12,13 @@ export function LandingHeader() {
     <header className="sticky top-0 z-40 flex h-16 w-full items-center justify-between bg-background/80 px-4 shadow-sm backdrop-blur-xl md:px-8">
       <Link href="/" className="flex items-center gap-2">
         <Compass className="size-6 shrink-0 text-primary" />
-        <span className="hidden font-heading text-lg tracking-tight sm:inline">Nhật Ký Xê Dịch</span>
+        <span className="hidden font-heading text-lg tracking-tight sm:inline">Go Together</span>
       </Link>
+      <nav className="hidden items-center gap-6 text-sm font-bold text-muted-foreground md:flex">
+        <a href="#kham-pha" className="hover:text-foreground">Khám phá</a>
+        <a href="#tinh-nang" className="hover:text-foreground">Tính năng</a>
+        <a href="#boarding-pass" className="hover:text-foreground">Boarding Pass</a>
+      </nav>
       <div className="flex items-center gap-2 sm:gap-3">
         <button
           type="button"

@@ -6,6 +6,7 @@ export interface JourneyStats {
   provincesVisited: number;
   provincesTotal: number;
   newThisYear: number;
+  totalDistanceKm: number;
 }
 
 export interface CoverageSplit {
@@ -59,6 +60,7 @@ export const journeyStats: JourneyStats = {
   provincesVisited: 18,
   provincesTotal: 63,
   newThisYear: 2,
+  totalDistanceKm: 4820,
 };
 
 export const coverageSplit: CoverageSplit = {

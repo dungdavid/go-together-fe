@@ -31,7 +31,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         <Link href="/" className="flex items-center gap-2">
           <Compass className="size-5 text-primary" />
           <span className="font-heading text-base font-bold tracking-tight">
-            Nhật Ký Xê Dịch
+            Go Together
           </span>
         </Link>
         <ThemeToggle />
